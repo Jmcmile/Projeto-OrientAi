@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OrientAí — Catálogo Completo de Cursos + IA</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --accent: #ffb703;
+            --accent-gradient: linear-gradient(135deg, #ffb703, #ff6b6b);
+            --muted: #9aa4b2;
+            --glass: rgba(255, 255, 255, 0.03);
+            --success: #10b981;
+            --danger: #ef4444;
+            --text-primary: #b09898;
+            --border-radius: 16px;
+            --card-shadow: 0 10px 30px rgba(2, 6, 23, 0.7);
+            --transition: all 0.3s ease;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #071029 0%, #071a2b 100%);
+            color: var(--text-primary);
+            transition: var(--transition);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Estilos da Capa */
+        .capa-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #071029 0%, #0a1c33 100%);
+            color: var(--text-primary);
+            z-index: 1000;
+            transition: opacity 0.5s ease-in-out;
+            opacity: 1;
+            padding: 20px;
+        }
+
+        .capa-container.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .capa-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 4rem;
+            color: #072031;
+            margin-bottom: 30px;
+            animation: bounce 1.2s ease-in-out, pulse 2s infinite alternate;
+            box-shadow: 0 10px 30px rgba(255, 183, 3, 0.3);
+        }
+
+        .capa-container h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffb703, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .capa-container p {
+            font-size: 1.3rem;
+            color: var(--muted);
+            max-width: 650px;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease-in-out;
+            line-height: 1.6;
+        }
+
+        .capa-container button {
+            font-size: 1.2rem;
+            padding: 16px 40px;
+            background: var(--accent-gradient);
+            color: #072031;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            animation: slideIn 2.5s ease-in-out;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(255, 183, 3, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capa-container button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 183, 3, 0.5);
+        }
+
+        .capa-container button:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .capa-container button:hover:after {
+            left: 100%;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 10px 30px rgba(255, 183, 3, 0.3); }
+            100% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(255, 183, 3, 0.5); }
+        }
+
+        /* Esconde o conteúdo principal no início */
+        .hidden-content {
+            display: none;
+        }
+
+        /* Seu código original começa aqui - com melhorias visuais */
+        header {
+            padding: 25px 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11, 18, 32, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .brand {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .logo {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #072031;
+            font-size: 1.4rem;
+            box-shadow: 0 5px 15px rgba(255, 183, 3, 0.3);
+        }
+
+        main {
+            padding: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(2, 6, 23, 0.8);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        h2 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        p.lead {
+            color: var(--muted);
+            margin-top: 8px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type=text],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.05);
+            color: inherit;
+            font-family: inherit;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        input[type=text]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 183, 3, 0.2);
+        }
+
+        button {
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 0;
+            background: var(--accent);
+            color: #072031;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 183, 3, 0.3);
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .small {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .ai-output {
+            white-space: pre-wrap;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+            padding: 20px;
+            border-radius: 12px;
+            min-height: 200px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .grid4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            margin: 4px;
+            font-weight: 500;
+        }
+
+        .list {
+            max-height: 400px;
+            overflow: auto;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .list-item {
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+        }
+
+        .list-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        .list-item.active {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 183, 3, 0.3);
+        }
+
+        .flex {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .danger {
+            color: var(--danger);
+        }
+
+        .success {
+            color: var(--success);
+        }
+
+        aside .card+.card {
+            margin-top: 20px;
+        }
+
+        footer {
+            max-width: 1200px;
+            margin: 40px auto;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* campo área de interesse destacado - REMOVIDO FUNDO BRANCO */
+        select#area {
+            background: var(--card); /* Alterado de #1c2a3b para var(--card) */
+            color: #ffb703;
+            font-weight: 600;
+        }
+
+        /* tema claro */
+        body.light {
+            background: #f4f6fa;
+            color: #222;
+        }
+
+        body.light .card {
+            background: #fff;
+            color: #222;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        body.light .small {
+            color: #555;
+        }
+
+        body.light select#area {
+            background: #f6ecec;
+            color: #0077cc;
+        }
+
+        body.light .list {
+            background: #f8f9fa;
+            border-color: #fffcfc;
+        }
+
+        body.light .list-item:hover {
+            background: #f0f4ff;
+        }
+
+        body.light .list-item.active {
+            background: #344257;
+            border-color: #cce0ff;
+        }
+        
+        .faculdade-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .faculdade-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .faculdade-nome {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .faculdade-cidade {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width:1100px) {
+            main {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            aside {
+                order: 2;
+            }
+            
+            .grid4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width:768px) {
+            .grid3, .grid4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .capa-container h1 {
+                font-size: 2.5rem;
+            }
+            
+            .capa-container p {
+                font-size: 1.1rem;
+            }
+            
+            .row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="capa" class="capa-container">
+        <div class="capa-logo">🎓</div>
+        <h1>OrientAí</h1>
+        <p>Encontre a sua carreira ideal! Utilize nossa IA para explorar um catálogo completo de cursos e planejar seu futuro profissional.</p>
+        <button id="comecar-btn">Começar</button>
+    </div>
+
+    <div id="conteudo-principal" class="hidden-content">
+        <header>
+            <div class="brand">
+                <div class="logo">OA</div>
+                <div>
+                    <h1>OrientAí</h1>
+                    <div class="small">Catálogo extenso de cursos de graduação + IA local </div>
+                </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center">
+                <div class="pill">Idioma: PT-BR</div>
+                <button id="btn-theme">🌙 Alternar tema</button>
+                <button id="btn-export">Exportar (Imprimir / PDF)</button>
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <div class="card">
+                    <h2>Perfil</h2>
+                    <p class="lead">Preencha seu perfil e explore a lista completa de cursos. A IA gera um resumo sob medida.</p>
+                    <div class="grid4">
+                        <div>
+                            <label>Nome</label>
+                            <input id="name" type="text" placeholder="Seu nome" />
+                        </div>
+                        <div>
+                            <label>Idade</label>
+                            <input id="age" type="text" placeholder="Ex.: 23" />
+                        </div>
+                        <div>
+                            <label>Cidade (BA)</label>
+                            <input id="cidade" type="text" placeholder="Ex.: Salvador" />
+                        </div>
+                        <div>
+                            <label>Área de interesse</label>
+                            <select id="area">
+                                <option value="">(Selecione)</option>
+                                <option>Exatas & Engenharias</option>
+                                <option>Tecnologia & Informação</option>
+                                <option>Saúde & Biológicas</option>
+                                <option>Humanas & Sociais</option>
+                                <option>Direito & Setor Público</option>
+                                <option>Educação</option>
+                                <option>Comunicação & Marketing</option>
+                                <option>Artes & Design</option>
+                                <option>Agrárias & Ambientais</option>
+                                <option>Turismo & Hospitalidade</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:12px">
+                        <label>Resumo (experiências, formação, soft skills)</label>
+                        <textarea id="summary" rows="3" placeholder="Breve resumo sobre você..."></textarea>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:16px">
+                    <div class="between">
+                        <div>
+                            <h2>Cursos de graduação</h2>
+                            <div class="small">Busque por nome, filtre por área e clique em um curso para ver a análise com IA.</div>
+                        </div>
+                        <div class="row">
+                            <button id="btn-listar">Listar todos</button>
+                            <button id="btn-limpar">Limpar seleção</button>
+                        </div>
+                    </div>
+
+                    <div class="grid3" style="margin-top:10px">
+                        <div>
+                            <label>Buscar curso</label>
+                            <input id="search" type="text" placeholder="Ex.: Engenharia de Software" />
+                        </div>
+                        <div>
+                            <label>Filtrar por área</label>
+                            <select id="filter-area">
+                                <option value="">Todas as áreas</option>
+                                <option>Exatas & Engenharias</option>
+                                <option>Tecnologia & Informação</option>
+                                <option>Saúde & Biológicas</option>
+                                <option>Humanas & Sociais</option>
+                                <option>Direito & Setor Público</option>
+                                <option>Educação</option>
+                                <option>Comunicação & Marketing</option>
+                                <option>Artes & Design</option>
+                                <option>Agrárias & Ambientais</option>
+                                <option>Turismo & Hospitalidade</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Tipo de curso</label>
+                            <select id="filter-tipo">
+                                <option value="">Todos</option>
+                                <option>Bacharelado</option>
+                                <option>Licenciatura</option>
+                                <option>Tecnólogo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="course-list" class="list" style="margin-top:10px"></div>
+                </div>
+
+                <div class="card" style="margin-top:16px">
+                    <div class="between">
+                        <div>
+                            <h2>Resultados (IA)</h2>
+                            <div class="row">
+                                <button id="btn-generate">Gerar orientação com IA</button>
+                                <button id="btn-copy">Copiar texto</button>
+                                <button id="btn-save">Salvar plano</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="small">A IA gera: visão geral, perfil do estudante, disciplinas-chave, áreas de atuação, trilhas de estudo,faculdades próximas.</p>
+                    <div id="results" class="ai-output">Selecione um curso na lista acima e clique em "Gerar orientação com IA".</div>
+                </div>
+
+                <div class="card" style="margin-top:16px">
+                    <h2>Opiniões</h2>
+                    <textarea id="opinion" rows="3" placeholder="Deixe sua opinião sobre o OrientAí..."></textarea>
+                    <button id="btn-opinion" style="margin-top:8px">Enviar opinião</button>
+                    <div id="opinions-list" class="small" style="margin-top:10px">Nenhuma opinião ainda.</div>
+                </div>
+
+                <div class="card" style="margin-top:16px">
+                    <h2>Estatísticas</h2>
+                    <div id="views" class="small">Visualizações: 0</div>
+                </div>
+            </section>
+
+            <aside>
+                <div class="card">
+                    <h3>Resumo Rápido</h3>
+                    <div class="small">Perfil salvo localmente.</div>
+                    <div style="margin-top:10px">
+                        <div><strong>Nome:</strong> <span id="show-name">—</span></div>
+                        <div><strong>Cidade:</strong> <span id="show-cidade">—</span></div>
+                        <div><strong>Área:</strong> <span id="show-area">—</span></div>
+                        <div><strong>Curso:</strong> <span id="show-curso">—</span></div>
+                    </div>
+                    <div style="margin-top:10px">
+                        <div class="small">Tags do curso</div>
+                        <div id="curso-tags"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Faculdades próximas</h3>
+                    <div id="faculdades-list" class="small"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Planos salvos</h3>
+                    <div id="saved-list" class="small">Nenhum plano salvo.</div>
+                </div>
+
+                <div class="card">
+                    <h3>Como integrar IA real</h3>
+                    <div class="small">
+                        Este demo usa IA <em>local</em> (regras + dicionário). 
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <footer>
+            <div>Feito com ❤ — Projeto de Extensão Interprofissional — Desenvolvimento Humano e Carreira.</div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const capa = document.getElementById('capa');
+            const conteudoPrincipal = document.getElementById('conteudo-principal');
+            const comecarBtn = document.getElementById('comecar-btn');
+
+            comecarBtn.addEventListener('click', () => {
+                capa.classList.add('fade-out');
+                setTimeout(() => {
+                    capa.style.display = 'none';
+                    conteudoPrincipal.style.display = 'block';
+                }, 500);
+            });
+
+            /**********************
+             * 1) Tema e utilidades
+             **********************/
+            const $ = (q) => document.querySelector(q);
+            const $$ = (q) => Array.from(document.querySelectorAll(q));
+
+            // Alternar tema
+            $('#btn-theme').addEventListener('click', () => {
+                document.body.classList.toggle('light');
+            });
+
+            // Exportar (print/PDF)
+            $('#btn-export').addEventListener('click', () => {
+                window.print();
+            });
+
+            // Views
+            let views = Number(localStorage.getItem('orientai_views') || 0);
+            views++;
+            localStorage.setItem('orientai_views', String(views));
+            $('#views').textContent = "Visualizações: " + views;
+
+            // Opiniões
+            $('#btn-opinion').addEventListener('click', () => {
+                const txt = $('#opinion').value.trim();
+                if (!txt) return alert("Escreva algo antes de enviar!");
+                const opinions = JSON.parse(localStorage.getItem('orientai_opinions') || '[]');
+                opinions.unshift(txt);
+                localStorage.setItem('orientai_opinions', JSON.stringify(opinions));
+                renderOpinions();
+                $('#opinion').value = "";
+            });
+
+            function renderOpinions() {
+                const opinions = JSON.parse(localStorage.getItem('orientai_opinions') || '[]');
+                const el = $('#opinions-list');
+                if (!opinions.length) {
+                    el.textContent = "Nenhuma opinião ainda.";
+                    return;
+                }
+                el.innerHTML = opinions.map(o => '<div style="margin-bottom:6px;padding:6px;background:rgba(255,255,255,0.05);border-radius:6px">' + o + '</div>').join('');
+            }
+            renderOpinions();
+
+            /*************************************
+             * 2) Catálogo extenso de cursos (BR)
+             * - nome, área, tipo
+             *************************************/
+            const catalogo = [
+                // EXATAS & ENGENHARIAS
+                { nome: "Engenharia Civil", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia Elétrica", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia Mecânica", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia de Produção", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia Química", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia de Materiais", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia de Controle e Automação", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia de Telecomunicações", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia Ambiental", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia Sanitária", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia de Minas", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia de Petróleo", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia Aeronáutica", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia Naval", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia Física", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia Têxtil", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Engenharia de Energia", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Física", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Matemática", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Estatística", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Química", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Geologia", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                { nome: "Oceanografia", area: "Exatas & Engenharias", tipo: "Bacharelado" },
+                
+                // TECNOLOGIA & INFORMAÇÃO
+                { nome: "Ciência da Computação", area: "Tecnologia & Informação", tipo: "Bacharelado" },
+                { nome: "Engenharia de Software", area: "Tecnologia & Informação", tipo: "Bacharelado" },
+                { nome: "Sistemas de Informação", area: "Tecnologia & Informação", tipo: "Bacharelado" },
+                { nome: "Análise e Desenvolvimento de Sistemas", area: "Tecnologia & Informação", tipo: "Tecnólogo" },
+                { nome: "Banco de Dados", area: "Tecnologia & Informação", tipo: "Tecnólogo" },
+                { nome: "Gestão da Tecnologia da Informação", area: "Tecnologia & Informação", tipo: "Tecnólogo" },
+                { nome: "Jogos Digitais", area: "Tecnologia & Informação", tipo: "Tecnólogo" },
+                { nome: "Redes de Computadores", area: "Tecnologia & Informação", tipo: "Tecnólogo" },
+                { nome: "Cibersegurança", area: "Tecnologia & Informação", tipo: "Tecnólogo" },
+                { nome: "Inteligência Artificial", area: "Tecnologia & Informação", tipo: "Bacharelado" },
+                { nome: "Engenharia da Computação", area: "Tecnologia & Informação", tipo: "Bacharelado" },
+
+                // SAÚDE & BIOLÓGICAS
+                { nome: "Medicina", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Enfermagem", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Fisioterapia", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Odontologia", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Nutrição", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Farmácia", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Psicologia", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Medicina Veterinária", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Educação Física", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Biomedicina", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Ciências Biológicas", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Fonoaudiologia", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Terapia Ocupacional", area: "Saúde & Biológicas", tipo: "Bacharelado" },
+                { nome: "Radiologia", area: "Saúde & Biológicas", tipo: "Tecnólogo" },
+                { nome: "Estética e Cosmética", area: "Saúde & Biológicas", tipo: "Tecnólogo" },
+
+                // HUMANAS & SOCIAIS
+                { nome: "Administração", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Ciências Contábeis", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Economia", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "História", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Geografia", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Ciências Sociais", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Serviço Social", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Relações Internacionais", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Ciência Política", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Antropologia", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Filosofia", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Sociologia", area: "Humanas & Sociais", tipo: "Bacharelado" },
+                { nome: "Logística", area: "Humanas & Sociais", tipo: "Tecnólogo" },
+                { nome: "Gestão de Recursos Humanos", area: "Humanas & Sociais", tipo: "Tecnólogo" },
+
+                // DIREITO & SETOR PÚBLICO
+                { nome: "Direito", area: "Direito & Setor Público", tipo: "Bacharelado" },
+                { nome: "Gestão Pública", area: "Direito & Setor Público", tipo: "Tecnólogo" },
+
+                // EDUCAÇÃO
+                { nome: "Pedagogia", area: "Educação", tipo: "Licenciatura" },
+                { nome: "Letras", area: "Educação", tipo: "Licenciatura" },
+                { nome: "Matemática", area: "Educação", tipo: "Licenciatura" },
+                { nome: "Química", area: "Educação", tipo: "Licenciatura" },
+                { nome: "Física", area: "Educação", tipo: "Licenciatura" },
+                { nome: "Ciências Biológicas", area: "Educação", tipo: "Licenciatura" },
+                { nome: "História", area: "Educação", tipo: "Licenciatura" },
+                { nome: "Geografia", area: "Educação", tipo: "Licenciatura" },
+                { nome: "Filosofia", area: "Educação", tipo: "Licenciatura" },
+
+                // COMUNICAÇÃO & MARKETING
+                { nome: "Jornalismo", area: "Comunicação & Marketing", tipo: "Bacharelado" },
+                { nome: "Publicidade e Propaganda", area: "Comunicação & Marketing", tipo: "Bacharelado" },
+                { nome: "Rádio, TV e Internet", area: "Comunicação & Marketing", tipo: "Bacharelado" },
+                { nome: "Marketing", area: "Comunicação & Marketing", tipo: "Tecnólogo" },
+                { nome: "Gestão Comercial", area: "Comunicação & Marketing", tipo: "Tecnólogo" },
+                { nome: "Design Gráfico", area: "Comunicação & Marketing", tipo: "Bacharelado" },
+
+                // ARTES & DESIGN
+                { nome: "Arquitetura e Urbanismo", area: "Artes & Design", tipo: "Bacharelado" },
+                { nome: "Artes Visuais", area: "Artes & Design", tipo: "Licenciatura" },
+                { nome: "Design de Moda", area: "Artes & Design", tipo: "Tecnólogo" },
+                { nome: "Design de Interiores", area: "Artes & Design", tipo: "Tecnólogo" },
+
+                // AGRÁRIAS & AMBIENTAIS
+                { nome: "Agronomia", area: "Agrárias & Ambientais", tipo: "Bacharelado" },
+                { nome: "Zootecnia", area: "Agrárias & Ambientais", tipo: "Bacharelado" },
+                { nome: "Engenharia Florestal", area: "Agrárias & Ambientais", tipo: "Bacharelado" },
+                { nome: "Gestão Ambiental", area: "Agrárias & Ambientais", tipo: "Tecnólogo" },
+
+                // TURISMO & HOSPITALIDADE
+                { nome: "Turismo", area: "Turismo & Hospitalidade", tipo: "Bacharelado" },
+                { nome: "Gastronomia", area: "Turismo & Hospitalidade", tipo: "Tecnólogo" },
+                { nome: "Gestão Hoteleira", area: "Turismo & Hospitalidade", tipo: "Tecnólogo" }
+            ];
+
+            /*******************************************************
+             * 3) Dicionário de faculdades da Bahia e cursos
+             * - Adicionado sites e áreas de atuação
+             * - Esta lista é um exemplo para a funcionalidade
+             ********************************************************/
+            const faculdades = [{
+                nome: "Universidade Federal da Bahia (UFBA)",
+                cidade: "Salvador",
+                site: "https://portal.ufba.br/",
+                areas: ["Exatas & Engenharias", "Tecnologia & Informação", "Saúde & Biológicas", "Humanas & Sociais", "Direito & Setor Público", "Educação", "Comunicação & Marketing", "Artes & Design"]
+            },
+            {
+                nome: "Universidade Estadual de Feira de Santana (UEFS)",
+                cidade: "Feira de Santana",
+                site: "http://www.uefs.br/",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais", "Exatas & Engenharias", "Tecnologia & Informação", "Educação"]
+            },
+            {
+                nome: "Universidade Estadual do Sudoeste da Bahia (UESB)",
+                cidade: "Vitória da Conquista",
+                site: "http://www.uesb.br/",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais", "Agrárias & Ambientais", "Exatas & Engenharias", "Educação"]
+            },
+            {
+                nome: "Universidade do Estado da Bahia (UNEB)",
+                cidade: "Salvador",
+                site: "http://www.uneb.br/",
+                areas: ["Humanas & Sociais", "Educação", "Saúde & Biológicas", "Artes & Design", "Tecnologia & Informação"]
+            },
+            {
+                nome: "Universidade Salvador (UNIFACS)",
+                cidade: "Salvador",
+                site: "https://www.unifacs.br/",
+                areas: ["Exatas & Engenharias", "Tecnologia & Informação", "Saúde & Biológicas", "Humanas & Sociais", "Direito & Setor Público", "Comunicação & Marketing", "Artes & Design", "Turismo & Hospitalidade"]
+            },
+            {
+                nome: "Centro Universitário UniRuy Wyden",
+                cidade: "Salvador",
+                site: "https://www.uniruy.edu.br/",
+                areas: ["Humanas & Sociais", "Direito & Setor Público", "Saúde & Biológicas", "Tecnologia & Informação"]
+            },
+            {
+                nome: "Faculdade de Tecnologia e Ciências (FTC)",
+                cidade: "Salvador",
+                site: "https://www.ftc.edu.br/",
+                areas: ["Exatas & Engenharias", "Tecnologia & Informação", "Saúde & Biológicas", "Humanas & Sociais", "Direito & Setor Público", "Comunicação & Marketing"]
+            },
+            {
+                nome: "Faculdade Dois de Julho (FDJ)",
+                cidade: "Salvador",
+                site: "http://fdj.com.br/",
+                areas: ["Direito & Setor Público"]
+            },
+            {
+                nome: "Faculdade de Medicina da Bahia (FAMEB)",
+                cidade: "Salvador",
+                site: "http://www.fameb.uneb.br/",
+                areas: ["Saúde & Biológicas"]
+            },
+            {
+                nome: "Instituto Federal da Bahia (IFBA)",
+                cidade: "Salvador",
+                site: "http://portal.ifba.edu.br/",
+                areas: ["Exatas & Engenharias", "Tecnologia & Informação", "Química", "Eletrotécnica", "Informática", "Mecânica"]
+            },
+            {
+                nome: "Faculdade de Comunicação da Bahia (FACOM)",
+                cidade: "Salvador",
+                site: "https://facom.ufba.br/",
+                areas: ["Comunicação & Marketing"]
+            },
+            {
+                nome: "Escola Politécnica da Bahia (EPF)",
+                cidade: "Salvador",
+                site: "https://epf.ufba.br/",
+                areas: ["Exatas & Engenharias"]
+            },
+            {
+                nome: "Escola de Nutrição da Bahia (ENUFBA)",
+                cidade: "Salvador",
+                site: "https://www.enufba.ufba.br/",
+                areas: ["Saúde & Biológicas"]
+            },
+            {
+                nome: "Faculdade de Arquitetura da Bahia (FAUFBA)",
+                cidade: "Salvador",
+                site: "https://www.faufba.ufba.br/",
+                areas: ["Artes & Design"]
+            },
+            {
+                nome: "Faculdade de Farmácia da Bahia (FFARMA)",
+                cidade: "Salvador",
+                site: "https://ffarma.ufba.br/",
+                areas: ["Saúde & Biológicas"]
+            },
+            {
+                nome: "Escola de Enfermagem da Bahia (EEUFBA)",
+                cidade: "Salvador",
+                site: "http://www.ee.ufba.br/",
+                areas: ["Saúde & Biológicas"]
+            },
+            {
+                nome: "Faculdade de Odontologia da Bahia (FOUFBA)",
+                cidade: "Salvador",
+                site: "http://www.foufba.ufba.br/",
+                areas: ["Saúde & Biológicas"]
+            },
+            {
+                nome: "Faculdade de Medicina da Bahia (FMB-UFBA)",
+                cidade: "Salvador",
+                site: "http://www.fmb.ufba.br/",
+                areas: ["Saúde & Biológicas"]
+            },
+            {
+                nome: "Faculdade de Educação da Bahia (FACED)",
+                cidade: "Salvador",
+                site: "https://faced.ufba.br/",
+                areas: ["Educação"]
+            },
+            {
+                nome: "Faculdade de Direito da Bahia (FDUFBA)",
+                cidade: "Salvador",
+                site: "http://www.direito.ufba.br/",
+                areas: ["Direito & Setor Público"]
+            },
+            {
+                nome: "Faculdade de Ciências Contábeis (FCC-UFBA)",
+                cidade: "Salvador",
+                site: "https://www.fcc.ufba.br/",
+                areas: ["Humanas & Sociais"]
+            },
+            {
+                nome: "Faculdade de Ciências Econômicas (FCE)",
+                cidade: "Salvador",
+                site: "http://www.fce.ufba.br/",
+                areas: ["Humanas & Sociais"]
+            },
+            {
+                nome: "Faculdade de Administração (UFBA)",
+                cidade: "Salvador",
+                site: "https://administracao.ufba.br/",
+                areas: ["Humanas & Sociais"]
+            },
+            {
+                nome: "Faculdade de Filosofia e Ciências Humanas (FFCH-UFBA)",
+                cidade: "Salvador",
+                site: "https://ffch.ufba.br/",
+                areas: ["Humanas & Sociais"]
+            },
+            {
+                nome: "Instituto de Geociências (IGEO)",
+                cidade: "Salvador",
+                site: "https://igeo.ufba.br/",
+                areas: ["Agrárias & Ambientais"]
+            },
+            {
+                nome: "Instituto de Física da Bahia (IF-UFBA)",
+                cidade: "Salvador",
+                site: "http://www.fis.ufba.br/",
+                areas: ["Exatas & Engenharias"]
+            },
+            {
+                nome: "Instituto de Matemática e Estatística (IME)",
+                cidade: "Salvador",
+                site: "https://www.ime.ufba.br/",
+                areas: ["Exatas & Engenharias"]
+            },
+            {
+                nome: "Instituto de Química da Bahia (IQ-UFBA)",
+                cidade: "Salvador",
+                site: "https://iq.ufba.br/",
+                areas: ["Exatas & Engenharias"]
+            },
+            {
+                nome: "Instituto de Biologia (IBIO-UFBA)",
+                cidade: "Salvador",
+                site: "http://www.ibio.ufba.br/",
+                areas: ["Saúde & Biológicas"]
+            },
+            {
+                nome: "Escola de Belas Artes (EBA-UFBA)",
+                cidade: "Salvador",
+                site: "http://www.belasartes.ufba.br/",
+                areas: ["Artes & Design"]
+            },
+            {
+                nome: "Universidade Federal do Recôncavo da Bahia (UFRB)",
+                cidade: "Cruz das Almas",
+                site: "https://ufrb.edu.br/",
+                areas: ["Agrárias & Ambientais", "Exatas & Engenharias", "Saúde & Biológicas", "Humanas & Sociais", "Educação", "Tecnologia & Informação"]
+            },
+            {
+                nome: "Universidade Federal do Oeste da Bahia (UFOB)",
+                cidade: "Barreiras",
+                site: "https://ufob.edu.br/",
+                areas: ["Agrárias & Ambientais", "Saúde & Biológicas", "Exatas & Engenharias", "Humanas & Sociais", "Educação"]
+            },
+            {
+                nome: "Universidade Federal do Sul da Bahia (UFSB)",
+                cidade: "Itabuna",
+                site: "https://www.ufsb.edu.br/",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais", "Exatas & Engenharias", "Educação"]
+            },
+            {
+                nome: "Centro Universitário de Salvador (UNICEUSA)",
+                cidade: "Salvador",
+                site: "http://www.uniceusa.com.br/",
+                areas: ["Direito & Setor Público", "Saúde & Biológicas", "Humanas & Sociais"]
+            },
+            {
+                nome: "Faculdade de Ciência e Tecnologia (FACET)",
+                cidade: "Camaçari",
+                site: "https://www.facet.edu.br/",
+                areas: ["Tecnologia & Informação", "Exatas & Engenharias"]
+            },
+            {
+                nome: "Unex- Você em Evolução (Unex-Itabuna)",
+                cidade: "Itabuna",
+                site: "https://unex.edu.br/unidades/faculdade-em-itabuna",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais", "Tecnologia & Informação"]
+            },
+            {
+                nome: "Unex-Você em Evolução (Unex-FSA)",
+                cidade: "Feira de Santana",
+                site: "https://unex.edu.br/unidades/faculdade-em-feira-de-santana",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais", "Tecnologia & Informação"]
+            },
+            {
+                nome: "Unex- Você em Evolução (Unex)",
+                cidade: "Vitória da Conquista",
+                site: "https://unex.edu.br/unidades/faculdade-em-vitoria-da-conquista",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais", "Tecnologia & Informação"]
+            },
+            {
+                nome: "Faculdade de Tecnologia e Ciências de Juazeiro (FTC-JUA)",
+                cidade: "Juazeiro",
+                site: "https://www.uniftc.edu.br/unidades/faculdade-em-juazeiro",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais", "Tecnologia & Informação"]
+            },
+            {
+                nome: "Unidade de Ensino Superior de Feira de Santana (UNEF)",
+                cidade: "Feira de Santana",
+                site: "http://unef.edu.br/",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais", "Direito & Setor Público"]
+            },
+            {
+                nome: "Faculdade de Ciências Agrárias e Ambientais de Feira de Santana (FCA-Feira)",
+                cidade: "Feira de Santana",
+                site: "http://www.fca.unef.edu.br/",
+                areas: ["Agrárias & Ambientais"]
+            },
+            {
+                nome: "Faculdade Santíssima Trindade (FACISA)",
+                cidade: "Cruz das Almas",
+                site: "http://www.facisadobrasil.com.br/",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais"]
+            },
+            {
+                nome: "Faculdade Pitágoras de Salvador",
+                cidade: "Salvador",
+                site: "https://www.faculdadepitagoras.com.br/unidade/salvador-pituba",
+                areas: ["Humanas & Sociais", "Exatas & Engenharias", "Saúde & Biológicas", "Direito & Setor Público"]
+            },
+            {
+                nome: "Faculdade Anhanguera de Salvador",
+                cidade: "Salvador",
+                site: "https://www.anhanguera.com/unidades/salvador",
+                areas: ["Humanas & Sociais", "Exatas & Engenharias", "Saúde & Biológicas", "Direito & Setor Público"]
+            },
+            {
+                nome: "Faculdade de Ciências Econômicas e Administrativas (FACE)",
+                cidade: "Salvador",
+                site: "http://www.face.unifacs.br/",
+                areas: ["Humanas & Sociais"]
+            },
+            {
+                nome: "Faculdade de Engenharia e Tecnologia (FET)",
+                cidade: "Salvador",
+                site: "http://www.fet.unifacs.br/",
+                areas: ["Exatas & Engenharias"]
+            },
+            {
+                nome: "Faculdade de Direito (FADIR)",
+                cidade: "Feira de Santana",
+                site: "http://www.fadir.uefs.br/",
+                areas: ["Direito & Setor Público"]
+            },
+            {
+                nome: "Faculdade de Educação (FE-UESB)",
+                cidade: "Vitória da Conquista",
+                site: "http://www.fe.uesb.br/",
+                areas: ["Educação"]
+            },
+            {
+                nome: "Escola de Engenharia da UFRB",
+                cidade: "Cruz das Almas",
+                site: "https://www.engenharias.ufrb.edu.br/",
+                areas: ["Exatas & Engenharias"]
+            },
+            {
+                nome: "Faculdade de Tecnologia e Ciências de Lauro de Freitas (FTC-LF)",
+                cidade: "Lauro de Freitas",
+                site: "https://www.ftc.edu.br/lauro-de-freitas/",
+                areas: ["Tecnologia & Informação", "Saúde & Biológicas"]
+            },
+            {
+                nome: "Universidade Estadual de Santa Cruz (UESC)",
+                cidade: "Ilhéus",
+                site: "https://www.uesc.br/",
+                areas: ["Agrárias & Ambientais", "Saúde & Biológicas", "Exatas & Engenharias", "Humanas & Sociais", "Educação"]
+            },
+            {
+                nome: "Faculdade Guanambi (FG)",
+                cidade: "Guanambi",
+                site: "https://www.faculdadeguanambi.edu.br/",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais", "Direito & Setor Público"]
+            },
+            {
+                nome: "Faculdade de Ilhéus (FI)",
+                cidade: "Ilhéus",
+                site: "https://www.faculdadedeilheus.com.br/",
+                areas: ["Saúde & Biológicas", "Humanas & Sociais"]
+            }];
+
+            let selectedCourse = null;
+            let savedPlans = JSON.parse(localStorage.getItem('orientai_saved_plans') || '[]');
+
+            function renderCourses(courses) {
+                const list = $('#course-list');
+                list.innerHTML = '';
+                if (courses.length === 0) {
+                    list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted)">Nenhum curso encontrado.</div>';
+                    return;
+                }
+                courses.forEach(course => {
+                    const div = document.createElement('div');
+                    div.className = 'list-item';
+                    div.dataset.course = JSON.stringify(course);
+                    div.innerHTML = `
+                        <strong>${course.nome}</strong>
+                        <div class="small muted">${course.area} - ${course.tipo}</div>
+                    `;
+                    div.addEventListener('click', () => {
+                        $$('.list-item').forEach(el => el.classList.remove('active'));
+                        div.classList.add('active');
+                        selectedCourse = course;
+                        updateSummary();
+                        renderFaculdades(course.area); // Chame a função para renderizar faculdades aqui
+                    });
+                    list.appendChild(div);
+                });
+            }
+
+            function updateSummary() {
+                if (selectedCourse) {
+                    $('#show-curso').textContent = selectedCourse.nome;
+                    $('#show-area').textContent = selectedCourse.area;
+                    $('#curso-tags').innerHTML = `<span class="tag">${selectedCourse.area}</span><span class="tag">${selectedCourse.tipo}</span>`;
+                } else {
+                    $('#show-curso').textContent = '—';
+                    $('#curso-tags').innerHTML = '';
+                }
+                $('#show-name').textContent = $('#name').value || '—';
+                $('#show-cidade').textContent = $('#cidade').value || '—';
+            }
+
+            function filtrarCursos() {
+                const searchTerm = $('#search').value.toLowerCase();
+                const filterArea = $('#filter-area').value;
+                const filterTipo = $('#filter-tipo').value;
+
+                const filtered = catalogo.filter(course => {
+                    const matchesSearch = course.nome.toLowerCase().includes(searchTerm);
+                    const matchesArea = filterArea === "" || course.area === filterArea;
+                    const matchesTipo = filterTipo === "" || course.tipo === filterTipo;
+                    return matchesSearch && matchesArea && matchesTipo;
+                });
+                renderCourses(filtered);
+            }
+
+            function renderFaculdades(area) {
+                const faculdadesFiltradas = faculdades.filter(faculdade => faculdade.areas.includes(area));
+                const list = $('#faculdades-list');
+                list.innerHTML = '';
+                if (faculdadesFiltradas.length === 0) {
+                    list.innerHTML = '<div style="text-align:center;padding:10px;color:var(--muted)">Nenhuma faculdade encontrada para esta área.</div>';
+                    return;
+                }
+                faculdadesFiltradas.forEach(faculdade => {
+                    const div = document.createElement('div');
+                    div.className = 'faculdade-item';
+                    div.innerHTML = `
+                        <div class="faculdade-nome">${faculdade.nome}</div>
+                        <div class="faculdade-cidade">${faculdade.cidade}</div>
+                        <div><a href="${faculdade.site}" target="_blank" style="color:var(--accent);text-decoration:none;">Visitar site</a></div>
+                    `;
+                    list.appendChild(div);
+                });
+            }
+     // ...antes da função generateAIOutput...
+const detalhesCursos = {
+    "Engenharia de Produção": {
+        areas: ["Indústria", "Logística", "Gestão de Projetos"],
+        habilidades: ["Gestão", "Raciocínio lógico", "Trabalho em equipe"],
+        interesses: ["Processos produtivos", "Inovação"],
+        desafios: "Lidar com pressão e prazos",
+        disciplinas: ["Gestão da Produção", "Logística", "Qualidade"],
+        focos: ["Indústria", "Logística", "Gestão de Projetos"]
+    },
+    "Engenharia Química": {
+        areas: ["Indústria Química", "Pesquisa", "Meio Ambiente"],
+        habilidades: ["Análise crítica", "Resolução de problemas", "Trabalho laboratorial"],
+        interesses: ["Processos químicos", "Sustentabilidade"],
+        desafios: "Trabalhar com substâncias perigosas",
+        disciplinas: ["Química Orgânica", "Termodinâmica", "Operações Unitárias"],
+        focos: ["Indústria Química", "Pesquisa", "Meio Ambiente"]
+    },
+    "Medicina": {
+        areas: ['hospitais', 'clinicas', 'pesquisa médica'],
+        habilidades: [ 'comunicação eficaz', 'empatia', 'resolução de problemas'],
+        interesses: ['saúde', 'biomedicina'],
+        desafios: 'lidar com situações de alta pressão',
+        disciplinas: ['Anatomia', 'Fisiologia', 'Farmacologia'],
+        focos: ['Hospitais', 'Clínicas', 'Pesquisa Médica']
+    },
+    "Direito": {
+        areas: ['advocacia', 'consultoria jurídica', 'setor público'],
+        habilidades: ['argumentação', 'análise crítica', 'comunicação eficaz'],
+        interesses: ['justiça', 'direitos humanos'],
+        desafios: 'lidar com casos complexos e prazos rigorosos',
+        disciplinas: ['Direito Constitucional', 'Direito Civil', 'Direito Penal'],
+        focos: ['Advocacia', 'Consultoria Jurídica', 'Setor Público']
+    },
+    "Ciência da Computação": {
+        areas: ['desenvolvimento de software', 'inteligência artificial', 'segurança cibernética'],
+        habilidades: ['programação', 'resolução de problemas', 'pensamento lógico'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Estruturas de Dados', 'Algoritmos', 'Sistemas Operacionais'],
+        focos: ['Desenvolvimento de Software', 'Inteligência Artificial', 'Segurança da Informação']
+    },
+    "Administração": {
+        areas: ['gestão empresarial', 'recursos humanos', 'marketing'],
+        habilidades: ['liderança', 'planejamento estratégico', 'comunicação'],
+        interesses: ['negócios', 'empreendedorismo'],
+        desafios: 'tomar decisões sob pressão',
+        disciplinas: ['Gestão Financeira', 'Marketing', 'Comportamento Organizacional'],
+        focos: ['Gestão Empresarial', 'Recursos Humanos', 'Marketing']
+    },
+    "Psicologia": {
+        areas: ['clínica', 'organizacional', 'educacional'],
+        habilidades: ['empatia', 'comunicação eficaz', 'análise crítica'],
+        interesses: ['comportamento humano', 'saúde mental'],
+        desafios: 'lidar com casos emocionalmente desafiadores',
+        disciplinas: ['Psicologia Geral', 'Psicopatologia', 'Psicologia do Desenvolvimento'],
+        focos: ['Psicologia Clínica', 'Psicologia Organizacional', 'Psicologia Educacional']
+    },
+    "Engenharia Civil": {
+        areas: ['construção civil', 'infraestrutura', 'gestão de obras'],
+        habilidades: ['desenho técnico', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['projetos estruturais', 'sustentabilidade'],
+        desafios: 'gerenciar projetos complexos e prazos rigorosos',
+        disciplinas: ['Mecânica dos Solos', 'Estruturas de Concreto', 'Hidráulica'],
+        focos: ['Construção Civil', 'Infraestrutura', 'Gestão de Obras']
+    },
+    "Arquitetura e Urbanismo": {
+        areas: ['design arquitetônico', 'urbanismo', 'sustentabilidade'],
+        habilidades: ['criatividade', 'desenho técnico', 'comunicação visual'],
+        interesses: ['projetos arquitetônicos', 'planejamento urbano'],
+        desafios: 'equilibrar estética e funcionalidade',
+        disciplinas: ['Desenho Arquitetônico', 'Teoria da Arquitetura', 'Urbanismo'],
+        focos: ['Design Urbano', 'Arquitetura Sustentável', 'Patrimônio Histórico']
+    },
+    "Engenharia Elétrica": {
+        areas: ['energia', 'automação', 'telecomunicações'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['sistemas elétricos', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Circuitos Elétricos', 'Eletrônica', 'Sistemas de Energia'],
+        focos: ['Energia Renovável', 'Automação', 'Telecomunicações']
+    },
+    "Engenharia Mecânica": {
+        areas: ['indústria automotiva', 'aeronáutica', 'manufatura'],
+        habilidades: ['desenho técnico', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['mecânica dos fluidos', 'termodinâmica'],
+        desafios: 'gerenciar projetos complexos e prazos rigorosos',
+        disciplinas: ['Mecânica dos Sólidos', 'Termodinâmica', 'Dinâmica'],
+        focos: ['Indústria Automotiva', 'Aeronáutica', 'Manufatura']
+    },
+    "Enfermagem": {
+        areas: ['hospitais', 'clínicas', 'saúde pública'],
+        habilidades: ['empatia', 'comunicação eficaz', 'resolução de problemas'],
+        interesses: ['cuidados com a saúde', 'biomedicina'],
+        desafios: 'lidar com situações de alta pressão',
+        disciplinas: ['Anatomia Humana', 'Fisiologia', 'Enfermagem Clínica'],
+        focos: ['Cuidados Intensivos', 'Saúde da Mulher', 'Pediatria']
+    },
+    "Farmácia": {
+        areas: ['indústria farmacêutica', 'pesquisa clínica', 'farmácia hospitalar'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho laboratorial'],
+        interesses: ['química', 'saúde'],
+        desafios: 'manter-se atualizado com as rápidas mudanças científicas',
+        disciplinas: ['Química Farmacêutica', 'Farmacologia', 'Toxicologia'],
+        focos: ['Indústria Farmacêutica', 'Pesquisa Clínica', 'Farmácia Hospitalar']
+    },
+     "Nutrição": {
+        areas: ['nutrição clínica', 'nutrição esportiva', 'saúde pública'],
+        habilidades: ['comunicação eficaz', 'análise crítica', 'empatia'],
+        interesses: ['alimentação saudável', 'biomedicina'],
+        desafios: 'lidar com diferentes necessidades nutricionais',
+        disciplinas: ['Bioquímica da Nutrição', 'Nutrição Clínica', 'Alimentação e Cultura'],
+        focos: ['Nutrição Clínica', 'Nutrição Esportiva', 'Saúde Pública']
+    },
+    "Odontologia": {
+        areas: ['clínicas odontológicas', 'saúde pública', 'pesquisa'],
+        habilidades: ['habilidade manual', 'comunicação eficaz', 'resolução de problemas'],
+        interesses: ['saúde bucal', 'biomedicina'],
+        desafios: 'lidar com pacientes ansiosos',
+        disciplinas: ['Anatomia Dental', 'Periodontia', 'Endodontia'],
+        focos: ['Odontopediatria', 'Ortodontia', 'Implantodontia']
+    },
+    "Fisioterapia": {
+        areas: ['clínicas de fisioterapia', 'reabilitação esportiva', 'saúde pública'],
+        habilidades: ['empatia', 'comunicação eficaz', 'resolução de problemas'],
+        interesses: ['movimento humano', 'biomedicina'],
+        desafios: 'lidar com pacientes em diferentes condições físicas',
+        disciplinas: ['Cinesiologia', 'Fisioterapia Ortopédica', 'Fisioterapia Neurológica'],
+        focos: ['Reabilitação', 'Fisioterapia Esportiva', 'Saúde da Mulher']
+    },
+    "Biomedicina": {
+        areas: ['pesquisa clínica', 'análises clínicas', 'saúde pública'],
+        habilidades: ['análise crítica', 'trabalho laboratorial', 'resolução de problemas'],
+        interesses: ['biologia', 'saúde'],
+        desafios: 'manter-se atualizado com as novas descobertas científicas',
+        disciplinas: ['Biologia Molecular', 'Genética', 'Microbiologia'],
+        focos: ['Pesquisa Biomédica', 'Diagnóstico Laboratorial', 'Saúde Pública']
+    },
+    "Veterinária": {
+        areas: ['clínicas veterinárias', 'saúde pública', 'pesquisa'],
+        habilidades: ['empatia', 'habilidade manual', 'resolução de problemas'],
+        interesses: ['animais', 'biomedicina'],
+        desafios: 'lidar com diferentes espécies e condições de saúde',
+        disciplinas: ['Anatomia Animal', 'Fisiologia Animal', 'Patologia Veterinária'],
+        focos: ['Clínica de Pequenos Animais', 'Medicina de Grandes Animais', 'Saúde Pública Veterinária']
+    },
+    "Sistemas de Informação": {
+        areas: ['desenvolvimento de software', 'gestão de TI', 'segurança da informação'],
+        habilidades: ['programação', 'resolução de problemas', 'pensamento lógico'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Banco de Dados', 'Redes de Computadores', 'Engenharia de Software'],
+        focos: ['Desenvolvimento de Software', 'Gestão de TI', 'Segurança da Informação']
+    },
+     "Análise e Desenvolvimento de Sistemas": {
+        areas: ['desenvolvimento de software', 'web development', 'aplicações móveis'],
+        habilidades: ['programação', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Programação', 'Desenvolvimento Web', 'Sistemas de Informação'],
+        focos: ['Desenvolvimento de Software', 'Web Development', 'Aplicações Móveis']
+    },
+    "Redes de Computadores": {
+        areas: ['infraestrutura de TI', 'segurança da informação', 'administração de redes'],
+        habilidades: ['configuração de redes', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'segurança cibernética'],
+        desafios: 'manter-se atualizado com as novas ameaças e tecnologias',
+        disciplinas: ['Redes de Computadores', 'Segurança da Informação', 'Administração de Sistemas'],
+        focos: ['Infraestrutura de TI', 'Segurança da Informação', 'Administração de Redes']
+    },
+    "Ciência de Dados": {
+        areas: ['análise de dados', 'inteligência artificial', 'business intelligence'],
+        habilidades: ['estatística', 'programação', 'resolução de problemas'],
+        interesses: ['big data', 'machine learning'],
+        desafios: 'lidar com grandes volumes de dados e extrair insights úteis',
+        disciplinas: ['Estatística', 'Machine Learning', 'Visualização de Dados'],
+        focos: ['Análise de Dados', 'Inteligência Artificial', 'Business Intelligence']
+    },
+    "Marketing": {
+        areas: ['marketing digital', 'publicidade', 'gestão de marcas'],
+        habilidades: ['criatividade', 'comunicação eficaz', 'análise de dados'],
+        interesses: ['comportamento do consumidor', 'tendências de mercado'],
+        desafios: 'manter-se atualizado com as rápidas mudanças no mercado',
+        disciplinas: ['Marketing Digital', 'Comportamento do Consumidor', 'Gestão de Marcas'],
+        focos: ['Marketing de Conteúdo', 'SEO', 'Gestão de Mídias Sociais']
+    },
+    "Publicidade e Propaganda": {
+        areas: ['agências de publicidade', 'marketing digital', 'produção de mídia'],
+        habilidades: ['criatividade', 'comunicação eficaz', 'trabalho em equipe'],
+        interesses: ['design', 'tendências de mercado'],
+        desafios: 'manter-se atualizado com as rápidas mudanças no mercado',
+        disciplinas: ['Criação Publicitária', 'Mídia e Planejamento', 'Redação Publicitária'],
+        focos: ['Criação de Campanhas', 'Planejamento de Mídia', 'Redação Criativa']
+    },
+    "Relações Públicas": {
+        areas: ['comunicação corporativa', 'assessoria de imprensa', 'eventos'],
+        habilidades: ['comunicação eficaz', 'relações interpessoais', 'planejamento estratégico'],
+        interesses: ['mídia', 'gestão de reputação'],
+        desafios: 'lidar com crises de comunicação',
+        disciplinas: ['Teorias da Comunicação', 'Assessoria de Imprensa', 'Eventos e Cerimonial'],
+        focos: ['Comunicação Corporativa', 'Assessoria de Imprensa', 'Eventos']
+    },
+    "Design Gráfico": {
+        areas: ['design digital', 'branding', 'publicidade'],
+        habilidades: ['criatividade', 'domínio de ferramentas de design', 'comunicação visual'],
+        interesses: ['arte', 'tendências de design'],
+        desafios: 'manter-se atualizado com as novas ferramentas e tendências',
+        disciplinas: ['Design Digital', 'Tipografia', 'Branding'],
+        focos: ['Design Digital', 'Branding', 'Publicidade']
+    },
+    "Design de Produto": {
+        areas: ['desenvolvimento de produtos', 'design industrial', 'inovação'],
+        habilidades: ['criatividade', 'desenho técnico', 'prototipagem'],
+        interesses: ['tecnologia', 'tendências de design'],
+        desafios: 'equilibrar estética e funcionalidade',
+        disciplinas: ['Desenho Técnico', 'Materiais e Processos', 'Ergonomia'],
+        focos: ['Desenvolvimento de Produtos', 'Design Industrial', 'Inovação']
+    }, 
+    "Turismo": {
+        areas: ['agências de viagem', 'hotelaria', 'eventos'],
+        habilidades: ['comunicação eficaz', 'planejamento', 'atendimento ao cliente'],
+        interesses: ['viagens', 'culturas diferentes'],
+        desafios: 'lidar com imprevistos e diferentes necessidades dos clientes',
+        disciplinas: ['Gestão de Turismo', 'Marketing Turístico', 'Planejamento de Viagens'],
+        focos: ['Agenciamento de Viagens', 'Gestão de Eventos', 'Turismo Sustentável']
+    },
+    "Hotelaria": {
+        areas: ['hotéis', 'resorts', 'eventos'],
+        habilidades: ['atendimento ao cliente', 'gestão', 'comunicação eficaz'],
+        interesses: ['hospitalidade', 'viagens'],
+        desafios: 'lidar com diferentes necessidades dos clientes',
+        disciplinas: ['Gestão Hoteleira', 'Serviço de Alimentos e Bebidas', 'Eventos e Cerimonial'],
+        focos: ['Gestão de Hotéis', 'Eventos e Cerimonial', 'Serviço de Alimentos e Bebidas']
+    },
+    "Gastronomia": {
+        areas: ['restaurantes', 'hotéis', 'eventos'],
+        habilidades: ['culinária', 'criatividade', 'trabalho em equipe'],
+        interesses: ['comida', 'tendências gastronômicas'],
+        desafios: 'manter a qualidade sob pressão',
+        disciplinas: ['Técnicas Culinárias', 'Higiene e Segurança Alimentar', 'Gestão de Restaurantes'],
+        focos: ['Cozinha Internacional', 'Gestão de Restaurantes', 'Catering']
+    },
+     "Educação": {
+        areas: ['escolas', 'educação infantil', 'educação especial'],
+        habilidades: ['comunicação eficaz', 'paciência', 'planejamento'],
+        interesses: ['ensino', 'desenvolvimento infantil'],
+        desafios: 'lidar com diferentes necessidades dos alunos',
+        disciplinas: ['Psicologia da Educação', 'Didática', 'Gestão Escolar'],
+        focos: ['Educação Infantil', 'Educação Especial', 'Gestão Escolar']
+    },
+    "Letras": {
+        areas: ['ensino', 'tradução', 'edição'],
+        habilidades: ['comunicação eficaz', 'análise crítica', 'escrita'],
+        interesses: ['literatura', 'linguística'],
+        desafios: 'manter-se atualizado com as novas tendências literárias',
+        disciplinas: ['Linguística', 'Literatura Brasileira', 'Teoria da Tradução'],
+        focos: ['Literatura Comparada', 'Tradução Literária', 'Edição de Textos']
+    },
+    "História": {
+        areas: ['ensino', 'pesquisa', 'museus'],
+        habilidades: ['análise crítica', 'pesquisa', 'comunicação eficaz'],
+        interesses: ['passado', 'culturas diferentes'],
+        desafios: 'interpretar eventos históricos de diferentes perspectivas',
+        disciplinas: ['História Antiga', 'História Medieval', 'História Contemporânea'],
+        focos: ['História Cultural', 'História Política', 'História Social']
+    },
+    "Geografia": {
+        areas: ['ensino', 'pesquisa', 'meio ambiente'],
+        habilidades: ['análise crítica', 'pesquisa', 'comunicação eficaz'],
+        interesses: ['meio ambiente', 'culturas diferentes'],
+        desafios: 'interpretar dados geográficos complexos',
+        disciplinas: ['Geografia Física', 'Geografia Humana', 'Cartografia'],
+        focos: ['Geografia Urbana', 'Geografia Ambiental', 'Geopolítica']
+    },
+    "Sociologia": {
+        areas: ['ensino', 'pesquisa', 'serviço social'],
+        habilidades: ['análise crítica', 'pesquisa', 'comunicação eficaz'],
+        interesses: ['sociedade', 'culturas diferentes'],
+        desafios: 'interpretar fenômenos sociais complexos',
+        disciplinas: ['Teoria Sociológica', 'Sociologia Brasileira', 'Métodos de Pesquisa'],
+        focos: ['Sociologia da Educação', 'Sociologia do Trabalho', 'Sociologia da Saúde']
+    },
+    "Serviço Social": {
+        areas: ['assistência social', 'políticas públicas', 'ONGs'],
+        habilidades: ['empatia', 'comunicação eficaz', 'resolução de problemas'],
+        interesses: ['justiça social', 'direitos humanos'],
+        desafios: 'lidar com situações emocionalmente desafiadoras',
+        disciplinas: ['Políticas Públicas', 'Direitos Humanos', 'Serviço Social e Saúde'],
+        focos: ['Assistência Social', 'Políticas Públicas', 'ONGs']
+    },
+    "Ciências Contábeis": {
+        areas: ['auditoria', 'consultoria financeira', 'gestão tributária'],
+        habilidades: ['análise crítica', 'atenção aos detalhes', 'resolução de problemas'],
+        interesses: ['finanças', 'negócios'],
+        desafios: 'manter-se atualizado com as mudanças nas leis tributárias',
+        disciplinas: ['Contabilidade Geral', 'Auditoria', 'Legislação Tributária'],
+        focos: ['Auditoria', 'Consultoria Financeira', 'Gestão Tributária']
+    },
+    "Economia": {
+        areas: ['análise econômica', 'consultoria financeira', 'setor público'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'comunicação eficaz'],
+        interesses: ['mercados financeiros', 'políticas públicas'],
+        desafios: 'interpretar dados econômicos complexos',
+        disciplinas: ['Microeconomia', 'Macroeconomia', 'Econometria'],
+        focos: ['Análise de Dados', 'Políticas Econômicas', 'Economia do Setor Público']
+    },
+    "Ciências Atuariais": {
+        areas: ['seguros', 'finanças', 'consultoria'],
+        habilidades: ['análise crítica', 'estatística', 'resolução de problemas'],
+        interesses: ['risco financeiro', 'mercados financeiros'],
+        desafios: 'interpretar dados estatísticos complexos',
+        disciplinas: ['Matemática Financeira', 'Estatística Aplicada', 'Teoria do Risco'],
+        focos: ['Seguros', 'Finanças', 'Consultoria']
+    }, 
+    "Jornalismo": {
+        areas: ['mídia impressa', 'mídia digital', 'rádio e TV'],
+        habilidades: ['comunicação eficaz', 'escrita', 'investigação'],
+        interesses: ['notícias', 'sociedade'],
+        desafios: 'manter-se atualizado com as rápidas mudanças no cenário de mídia',
+        disciplinas: ['Redação Jornalística', 'Ética e Legislação', 'Reportagem'],
+        focos: ['Jornalismo Investigativo', 'Jornalismo Digital', 'Rádio e TV']
+    },
+    "Relações Internacionais": {
+        areas: ['diplomacia', 'comércio exterior', 'organizações internacionais'],
+        habilidades: ['comunicação eficaz', 'análise crítica', 'negociação'],
+        interesses: ['política global', 'economia internacional'],
+        desafios: 'interpretar eventos globais complexos',
+        disciplinas: ['Teoria das Relações Internacionais', 'Política Internacional', 'Economia Internacional'],
+        focos: ['Diplomacia', 'Comércio Exterior', 'Organizações Internacionais']
+    },
+    "Ciências Políticas": {
+        areas: ['governo', 'pesquisa', 'consultoria política'],
+        habilidades: ['análise crítica', 'comunicação eficaz', 'pesquisa'],
+        interesses: ['política', 'sociedade'],
+        desafios: 'interpretar fenômenos políticos complexos',
+        disciplinas: ['Teoria Política', 'Política Brasileira', 'Métodos de Pesquisa'],
+        focos: ['Política Comparada', 'Teoria Política', 'Políticas Públicas']
+    },
+    "Antropologia": {
+        areas: ['pesquisa', 'ensino', 'museus'],
+        habilidades: ['análise crítica', 'pesquisa', 'comunicação eficaz'],
+        interesses: ['culturas diferentes', 'sociedade'],
+        desafios: 'interpretar fenômenos culturais complexos',
+        disciplinas: ['Antropologia Geral', 'Antropologia Social', 'Métodos de Pesquisa'],
+        focos: ['Antropologia Cultural', 'Antropologia Social', 'Etnografia']
+    },
+    "Filosofia": {
+        áreas: ['ensino', 'pesquisa', 'consultoria ética'],
+        habilidades: ['análise crítica', 'argumentação', 'comunicação eficaz'],
+        interesses: ['pensamento crítico', 'ética'],
+        desafios: 'interpretar textos filosóficos complexos',
+        disciplinas: ['História da Filosofia', 'Lógica', 'Ética'],
+        focos: ['Ética Aplicada', 'Filosofia Política', 'Metafísica']
+    },
+    "Teologia": {
+        areas: ['igrejas', 'educação religiosa', 'consultoria espiritual'],
+        habilidades: ['comunicação eficaz', 'empatia', 'análise crítica'],
+        interesses: ['religião', 'espiritualidade'],
+        desafios: 'lidar com diferentes crenças e perspectivas',
+        disciplinas: ['História das Religiões', 'Teologia Sistemática', 'Ética Cristã'],
+        focos: ['Teologia Prática', 'História das Religiões', 'Ética Cristã']
+    },
+    "Música": {
+        áreas: ['performance', 'educação musical', 'produção musical'],
+        habilidades: ['habilidade técnica', 'criatividade', 'trabalho em equipe'],
+        interesses: ['música', 'arte'],
+        desafios: 'manter a qualidade sob pressão',
+        disciplinas: ['Teoria Musical', 'História da Música', 'Prática Instrumental'],
+        focos: ['Performance Musical', 'Educação Musical', 'Produção Musical']
+    },
+    "Artes Visuais": {
+        áreas: ['artes plásticas', 'design', 'educação artística'],
+        habilidades: ['criatividade', 'técnica artística', 'comunicação visual'],
+        interesses: ['arte', 'cultura'],
+        desafios: 'interpretar e criar obras de arte complexas',
+        disciplinas: ['História da Arte', 'Teoria da Cor', 'Prática Artística'],
+        focos: ['Pintura', 'Escultura', 'Design Gráfico']
+    },
+    "Dança": {
+        areas: ['performance', 'educação em dança', 'coreografia'],
+        habilidades: ['habilidade técnica', 'criatividade', 'trabalho em equipe'],
+        interesses: ['dança', 'arte'],
+        desafios: 'manter a qualidade sob pressão física',
+        disciplinas: ['Técnicas de Dança', 'História da Dança', 'Coreografia'],
+        focos: ['Dança Contemporânea', 'Ballet', 'Dança de Rua']
+    },
+    "Teatro": {
+        areas: ['performance', 'educação teatral', 'produção teatral'],
+        habilidades: ['habilidade técnica', 'criatividade', 'trabalho em equipe'],
+        interesses: ['teatro', 'arte'],
+        desafios: 'manter a qualidade sob pressão',
+        disciplinas: ['Técnicas de Atuação', 'História do Teatro', 'Direção Teatral'],
+        focos: ['Atuação', 'Direção Teatral', 'Produção Teatral']
+    },
+    "Cinema e Audiovisual": {
+        áreas: ['produção de filmes', 'edição de vídeo', 'direção cinematográfica'],
+        habilidades: ['criatividade', 'técnica de filmagem', 'trabalho em equipe'],
+        interesses: ['cinema', 'arte'],
+        desafios: 'manter a qualidade sob pressão',
+        disciplinas: ['Técnicas de Filmagem', 'Edição de Vídeo', 'Direção Cinematográfica'],
+        focos: ['Produção de Filmes', 'Edição de Vídeo', 'Direção Cinematográfica']
+    },
+    "Arquivologia": {
+        áreas: ['gestão de arquivos', 'bibliotecas', 'museus'],
+        habilidades: ['organização', 'atenção aos detalhes', 'pesquisa'],
+        interesses: ['história', 'informação'],
+        desafios: 'manter a integridade dos arquivos',
+        disciplinas: ['Teoria da Arquivologia', 'Gestão de Documentos', 'Tecnologia da Informação'],
+        focos: ['Gestão de Arquivos', 'Preservação Digital', 'Acesso à Informação']
+    },
+    "Biblioteconomia": {
+        areas: ['bibliotecas', 'centros de informação', 'museus'],
+        habilidades: ['organização', 'atenção aos detalhes', 'pesquisa'],
+        interesses: ['livros', 'informação'],
+        desafios: 'manter a integridade das coleções',
+        disciplinas: ['Teoria da Biblioteconomia', 'Gestão de Bibliotecas', 'Tecnologia da Informação'],
+        focos: ['Gestão de Bibliotecas', 'Preservação de Acervos', 'Acesso à Informação']
+    },
+    "Logística": {
+        areas: ['gestão da cadeia de suprimentos', 'transporte', 'armazenagem'],
+        habilidades: ['organização', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['processos logísticos', 'inovação'],
+        desafios: 'gerenciar operações complexas e prazos rigorosos',
+        disciplinas: ['Gestão da Cadeia de Suprimentos', 'Transporte e Distribuição', 'Logística Internacional'],
+        focos: ['Logística de Transporte', 'Gestão de Estoques', 'Logística Internacional']
+    },
+    "Recursos Humanos": {
+        areas: ['gestão de pessoas', 'recrutamento e seleção', 'desenvolvimento organizacional'],
+        habilidades: ['comunicação eficaz', 'empatia', 'resolução de problemas'],
+        interesses: ['comportamento organizacional', 'desenvolvimento de talentos'],
+        desafios: 'lidar com diferentes personalidades e necessidades dos funcionários',
+        disciplinas: ['Gestão de Pessoas', 'Recrutamento e Seleção', 'Desenvolvimento Organizacional'],
+        focos: ['Recrutamento e Seleção', 'Treinamento e Desenvolvimento', 'Gestão de Desempenho']
+    },
+    "Segurança do Trabalho": {
+        areas: ['saúde ocupacional', 'prevenção de acidentes', 'consultoria em segurança'],
+        habilidades: ['atenção aos detalhes', 'resolução de problemas', 'comunicação eficaz'],
+        interesses: ['saúde e segurança', 'meio ambiente'],
+        desafios: 'manter a segurança e saúde no ambiente de trabalho',
+        disciplinas: ['Legislação de Segurança do Trabalho', 'Ergonomia', 'Gestão de Riscos'],
+        focos: ['Saúde Ocupacional', 'Prevenção de Acidentes', 'Consultoria em Segurança']
+    },
+    "Gestão Financeira": {
+        areas: ['finanças corporativas', 'consultoria financeira', 'planejamento financeiro'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'comunicação eficaz'],
+        interesses: ['mercados financeiros', 'investimentos'],
+        desafios: 'interpretar dados financeiros complexos',
+        disciplinas: ['Finanças Corporativas', 'Mercados Financeiros', 'Planejamento Financeiro'],
+        focos: ['Análise Financeira', 'Gestão de Riscos', 'Planejamento Orçamentário']
+    },
+    "Gestão de Projetos": {
+        areas: ['gestão de projetos', 'consultoria', 'empreendedorismo'],
+        habilidades: ['liderança', 'planejamento estratégico', 'resolução de problemas'],
+        interesses: ['negócios', 'inovação'],
+        desafios: 'gerenciar projetos complexos e prazos rigorosos',
+        disciplinas: ['Gestão de Projetos', 'Planejamento Estratégico', 'Empreendedorismo'],
+        focos: ['Gestão Ágil', 'Gestão de Riscos', 'Empreendedorismo']
+    },
+    "Ciências da Computação": {
+        áreas: ['desenvolvimento de software', 'inteligência artificial', 'segurança cibernética'],
+        habilidades: ['programação', 'resolução de problemas', 'pensamento lógico'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Estruturas de Dados', 'Algoritmos', 'Sistemas Operacionais'],
+        focos: ['Desenvolvimento de Software', 'Inteligência Artificial', 'Segurança da Informação']
+    },
+    "Engenharia de Software": {
+        areas: ['desenvolvimento de software', 'gestão de projetos de TI', 'qualidade de software'],
+        habilidades: ['programação', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Engenharia de Requisitos', 'Arquitetura de Software', 'Testes de Software'],
+        focos: ['Desenvolvimento de Software', 'Gestão de Projetos de TI', 'Qualidade de Software']
+    },
+    "Redes de Computadores": {
+        areas: ['infraestrutura de TI', 'segurança da informação', 'administração de redes'],
+        habilidades: ['configuração de redes', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'segurança cibernética'],
+        desafios: 'manter a segurança e integridade das redes',
+        disciplinas: ['Redes de Computadores', 'Segurança da Informação', 'Administração de Redes'],
+        focos: ['Infraestrutura de TI', 'Segurança da Informação', 'Administração de Redes']
+    },
+    "Inteligência Artificial": {
+        areas: ['machine learning', 'data science', 'automação'],
+        habilidades: ['programação', 'estatística', 'resolução de problemas'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Machine Learning', 'Redes Neurais', 'Processamento de Linguagem Natural'],
+        focos: ['Machine Learning', 'Data Science', 'Automação']
+    },
+    "Engenharia de Dados": {
+        areas: ['big data', 'data engineering', 'cloud computing'],
+        habilidades: ['programação', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Arquitetura de Dados', 'ETL', 'Data Lakes']
+    },
+    "Cibersegurança": {
+        areas: ['segurança da informação', 'análise de vulnerabilidades', 'consultoria em segurança'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'atenção aos detalhes'],
+        interesses: ['tecnologia', 'segurança cibernética'],
+        desafios: 'manter a segurança e integridade dos sistemas',
+        disciplinas: ['Segurança da Informação', 'Análise de Vulnerabilidades', 'Resposta a Incidentes'],
+        focos: ['Segurança de Redes', 'Criptografia', 'Análise Forense']
+    },
+    "Engenharia Ambiental": {
+        areas: ['sustentabilidade', 'gestão ambiental', 'consultoria ambiental'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['meio ambiente', 'sustentabilidade'],
+        desafios: 'lidar com regulamentações ambientais complexas',
+        disciplinas: ['Gestão Ambiental', 'Sustentabilidade', 'Tecnologias Limpas'],
+        focos: ['Gestão de Resíduos', 'Conservação da Biodiversidade', 'Energias Renováveis']
+    },
+    "Ciências Ambientais": {
+        areas: ['pesquisa ambiental', 'gestão de recursos naturais', 'consultoria ambiental'],
+        habilidades: ['análise crítica', 'pesquisa', 'trabalho em equipe'],
+        interesses: ['meio ambiente', 'sustentabilidade'],
+        desafios: 'lidar com problemas ambientais complexos',
+        disciplinas: ['Ecologia', 'Gestão de Recursos Naturais', 'Poluição Ambiental'],
+        focos: ['Conservação da Biodiversidade', 'Gestão de Águas', 'Mudanças Climáticas']
+    },
+    "Agronomia": {
+        areas: ['agricultura', 'gestão de propriedades rurais', 'consultoria agrícola'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['agricultura', 'sustentabilidade'],
+        desafios: 'lidar com condições climáticas e pragas',
+        disciplinas: ['Solo e Fertilidade', 'Fitopatologia', 'Manejo de Culturas'],
+        focos: ['Agricultura Sustentável', 'Manejo Integrado de Pragas', 'Tecnologia na Agricultura']
+    },
+    "Zootecnia": {
+        areas: ['produção animal', 'gestão de propriedades rurais', 'consultoria zootécnica'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['animais', 'sustentabilidade'],
+        desafios: 'lidar com saúde e bem-estar animal',
+        disciplinas: ['Nutrição Animal', 'Genética e Melhoramento', 'Manejo de Animais'],
+        focos: ['Produção Animal Sustentável', 'Bem-Estar Animal', 'Saúde Pública Veterinária']
+    },
+    "Medicina Veterinária": {
+        areas: ['clínicas veterinárias', 'saúde pública', 'pesquisa'],
+        habilidades: ['empatia', 'habilidade manual', 'resolução de problemas'],
+        interesses: ['animais', 'biomedicina'],
+        desafios: 'lidar com diferentes espécies e condições de saúde',
+        disciplinas: ['Anatomia Animal', 'Fisiologia Animal', 'Patologia Veterinária'],
+        focos: ['Clínica Veterinária', 'Saúde Pública Veterinária', 'Pesquisa em Medicina Veterinária']
+    },
+    "Engenharia de Telecomunicações": {
+        areas: ['telecomunicações', 'redes de comunicação', 'consultoria em telecomunicações'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Sistemas de Comunicação', 'Redes de Telecomunicações', 'Antenas e Propagação'],
+        focos: ['Infraestrutura de TI', 'Segurança da Informação', 'Administração de Redes']
+    },
+    "Engenharia de Produção": {
+        areas: ["Indústria", "Logística", "Gestão de Projetos"],
+        habilidades: ["Gestão", "Raciocínio lógico", "Trabalho em equipe"],
+        interesses: ["Processos produtivos", "Inovação"],
+        desafios: "Lidar com pressão e prazos",
+        disciplinas: ["Gestão da Produção", "Logística", "Qualidade"],
+        focos: ["Otimização de Processos", "Gestão da Cadeia de Suprimentos", "Inovação em Produtos"]
+    },
+    "Sistemas de Informação": {
+        areas: ["Desenvolvimento de Software", "Banco de Dados", "Gestão de TI"],
+        habilidades: ["Programação", "Análise de Sistemas", "Trabalho em equipe"],
+        interesses: ["Tecnologia", "Inovação"],
+        desafios: "Manter-se atualizado com as rápidas mudanças tecnológicas",
+        disciplinas: ["Programação", "Banco de Dados", "Gestão de Projetos"],
+        focos: ["Desenvolvimento Ágil", "Arquitetura de Software", "Gestão de TI"]
+    },
+    "Marketing": {
+        areas: ['marketing digital', 'publicidade', 'gestão de marcas'],
+        habilidades: ['criatividade', 'comunicação eficaz', 'análise de dados'],
+        interesses: ['comportamento do consumidor', 'tendências de mercado'],
+        desafios: 'manter-se atualizado com as rápidas mudanças no mercado',
+        disciplinas: ['Marketing Digital', 'Comportamento do Consumidor', 'Gestão de Marcas'],
+        focos: ['Estratégias de Marketing', 'Análise de Dados', 'Comportamento do Consumidor']
+    },
+    "matemática": {
+        areas: ['ensino', 'pesquisa', 'análise de dados'],
+        habilidades: ['pensamento lógico', 'resolução de problemas', 'análise crítica'],
+        interesses: ['números', 'teoria matemática'],
+        desafios: 'interpretar conceitos matemáticos complexos',
+        disciplinas: ['Cálculo', 'Álgebra Linear', 'Estatística'],
+        focos: ['Matemática Aplicada', 'Estatística', 'Teoria dos Números']
+    },
+    "Física": {
+        areas: ['ensino', 'pesquisa', 'indústria'],
+        habilidades: ['pensamento lógico', 'resolução de problemas', 'análise crítica'],
+        interesses: ['fenômenos naturais', 'teoria física'],
+        desafios: 'interpretar conceitos físicos complexos',
+        disciplinas: ['Mecânica', 'Eletromagnetismo', 'Termodinâmica'],
+        focos: ['Física Aplicada', 'Pesquisa em Física', 'Educação em Física']
+    },
+    "Química": {
+        areas: ['ensino', 'pesquisa', 'indústria química'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho laboratorial'],
+        interesses: ['reações químicas', 'materiais'],
+        desafios: 'manter-se atualizado com as novas descobertas científicas',
+        disciplinas: ['Química Orgânica', 'Química Inorgânica', 'Físico-Química'],
+        focos: ['Química Analítica', 'Química Orgânica', 'Química Inorgânica']
+    },
+    "Biologia": {
+        areas: ['ensino', 'pesquisa', 'meio ambiente'],
+        habilidades: ['análise crítica', 'pesquisa', 'trabalho laboratorial'],
+        interesses: ['vida', 'ecossistemas'],
+        desafios: 'manter-se atualizado com as novas descobertas científicas',
+        disciplinas: ['Biologia Celular', 'Genética', 'Ecologia'],
+        focos: ['Biologia Molecular', 'Ecologia', 'Genética']
+    },
+    "Administração": {
+        areas: ['gestão empresarial', 'finanças', 'marketing'],
+        habilidades: ['liderança', 'planejamento estratégico', 'resolução de problemas'],
+        interesses: ['negócios', 'empreendedorismo'],
+        desafios: 'gerenciar equipes e recursos de forma eficaz',
+        disciplinas: ['Gestão de Pessoas', 'Marketing', 'Finanças'],
+        focos: ['Gestão de Projetos', 'Gestão de Pessoas', 'Gestão Financeira']
+    },
+    "Direito": {
+        areas: ['advocacia', 'consultoria jurídica', 'setor público'],
+        habilidades: ['argumentação', 'análise crítica', 'comunicação eficaz'],
+        interesses: ['justiça', 'direitos humanos'],
+        desafios: 'interpretar leis e regulamentos complexos',
+        disciplinas: ['Direito Constitucional', 'Direito Civil', 'Direito Penal'],
+        focos: ['Direito Civil', 'Direito Penal', 'Direito Constitucional']
+    },
+    "Pedagogia": {
+        areas: ['educação infantil', 'ensino fundamental', 'educação especial'],
+        habilidades: ['comunicação eficaz', 'paciência', 'planejamento'],
+        interesses: ['ensino', 'desenvolvimento infantil'],
+        desafios: 'lidar com diferentes necessidades dos alunos',
+        disciplinas: ['Psicologia da Educação', 'Didática', 'Gestão Escolar'],
+        focos: ['Educação Inclusiva', 'Desenvolvimento Infantil', 'Gestão Escolar']
+    },
+    "Psicologia": {
+        areas: ['clínica', 'organizacional', 'educacional'],
+        habilidades: ['empatia', 'comunicação eficaz', 'análise crítica'],
+        interesses: ['comportamento humano', 'saúde mental'],
+        desafios: 'lidar com diferentes necessidades dos pacientes',
+        disciplinas: ['Psicologia Clínica', 'Psicologia Organizacional', 'Neuropsicologia'],
+        focos: ['Psicologia Clínica', 'Psicologia Organizacional', 'Neuropsicologia']
+    },
+   "Ciências Biológicas": {
+        areas: ['ensino', 'pesquisa', 'meio ambiente'],
+        habilidades: ['análise crítica', 'pesquisa', 'trabalho laboratorial'],
+        interesses: ['vida', 'ecossistemas'],
+        desafios: 'manter-se atualizado com as novas descobertas científicas',
+        disciplinas: ['Biologia Celular', 'Genética', 'Ecologia'],
+        focos: ['Biologia Molecular', 'Ecologia', 'Genética']
+    },
+    "Engenharia Civil": {
+        areas: ['construção civil', 'infraestrutura', 'gestão de obras'],
+        habilidades: ['desenho técnico', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['construção', 'inovação'],
+        desafios: 'gerenciar projetos complexos e prazos rigorosos',
+        disciplinas: ['Estruturas', 'Geotecnia', 'Hidráulica'],
+        focos: ['Gestão de Obras', 'Sustentabilidade', 'Inovação em Construção']
+    },
+    "fisioterapia": {
+        areas: ['clínicas de fisioterapia', 'reabilitação esportiva', 'saúde pública'],
+        habilidades: ['empatia', 'comunicação eficaz', 'resolução de problemas'],
+        interesses: ['movimento humano', 'biomedicina'],
+        desafios: 'lidar com pacientes em diferentes condições físicas',
+        disciplinas: ['Cinesiologia', 'Fisioterapia Ortopédica', 'Fisioterapia Neurológica'],
+        focos: ['Reabilitação Funcional', 'Fisioterapia Esportiva', 'Fisioterapia Neurológica']
+    },
+    "Enfermagem": {
+        areas: ['hospitais', 'clínicas', 'saúde pública'],
+        habilidades: ['empatia', 'atenção aos detalhes', 'trabalho em equipe'],
+        interesses: ['saúde', 'cuidado com o paciente'],
+        desafios: 'lidar com situações de alta pressão e diferentes necessidades dos pacientes',
+        disciplinas: ['Anatomia Humana', 'Fisiologia', 'Enfermagem Clínica'],
+        focos: ['Cuidados Intensivos', 'Enfermagem Pediátrica', 'Enfermagem Geriátrica']
+    },
+    "filosofia": {
+        areas: ['ensino', 'pesquisa', 'consultoria ética'],
+        habilidades: ['análise crítica', 'argumentação', 'comunicação eficaz'],
+        interesses: ['pensamento crítico', 'ética'],
+        desafios: 'interpretar textos filosóficos complexos',
+        disciplinas: ['História da Filosofia', 'Lógica', 'Ética'],
+        focos: ['Ética Aplicada', 'Filosofia Política', 'Epistemologia']
+    },
+    "Tecnologia em Redes de Computadores": {
+        áreas: ['infraestrutura de TI', 'segurança da informação', 'administração de redes'],
+        habilidades: ['configuração de redes', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'segurança cibernética'],
+        desafios: 'manter-se atualizado com as novas tecnologias e ameaças',
+        disciplinas: ['Redes de Computadores', 'Segurança da Informação', 'Administração de Sistemas'],
+        focos: ['Segurança de Redes', 'Administração de Sistemas', 'Infraestrutura de TI']
+    },
+    "Turismo": {
+        áreas: ['agências de viagem', 'hotelaria', 'eventos'],
+        habilidades: ['comunicação eficaz', 'planejamento', 'atendimento ao cliente'],
+        interesses: ['viagens', 'culturas diferentes'],
+        desafios: 'lidar com imprevistos e diferentes necessidades dos clientes',
+        disciplinas: ['Gestão de Turismo', 'Marketing Turístico', 'Planejamento de Viagens'],
+        focos: ['Turismo Sustentável', 'Gestão de Eventos', 'Marketing Turístico']
+    },
+    "engenharia florestal": {
+        areas: ['gestão de recursos naturais', 'sustentabilidade', 'consultoria ambiental'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['meio ambiente', 'sustentabilidade'],
+        desafios: 'lidar com regulamentações ambientais complexas',
+        disciplinas: ['Ecologia Florestal', 'Manejo Florestal', 'Tecnologias de Conservação'],
+        focos: ['Gestão de Recursos Naturais', 'Sustentabilidade', 'Conservação Ambiental']
+    },
+    "Biologia": {
+        áreas: ['ensino', 'pesquisa', 'meio ambiente'],
+        habilidades: ['análise crítica', 'pesquisa', 'trabalho laboratorial'],
+        interesses: ['vida', 'ecossistemas'],
+        desafios: 'manter-se atualizado com as novas descobertas científicas',
+        disciplinas: ['Biologia Celular', 'Genética', 'Ecologia'],
+        focos: ['Biologia Molecular', 'Ecologia', 'Genética']
+    },
+    "Educação Física": {
+        areas: ['academias', 'escolas', 'saúde pública'],
+        habilidades: ['empatia', 'comunicação eficaz', 'resolução de problemas'],
+        interesses: ['atividade física', 'saúde'],
+        desafios: 'motivar diferentes tipos de alunos',
+        disciplinas: ['Fisiologia do Exercício', 'Treinamento Esportivo', 'Nutrição'],
+        focos: ['Atividade Física', 'Saúde', 'Educação']
+    },
+    "Agronomia": {
+        areas: ['agricultura', 'gestão de propriedades rurais', 'consultoria agrícola'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['agricultura', 'sustentabilidade'],
+        desafios: 'lidar com condições climáticas e pragas',
+        disciplinas: ['Solo e Fertilidade', 'Fitopatologia', 'Manejo de Culturas'],
+        focos: ['Agricultura Sustentável', 'Gestão de Recursos Hídricos', 'Tecnologia Agrícola']
+    },
+    "Engenharia florestal": {
+        areas: ['gestão de recursos naturais', 'sustentabilidade', 'consultoria ambiental'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['meio ambiente', 'sustentabilidade'],
+        desafios: 'lidar com regulamentações ambientais complexas',
+        disciplinas: ['Ecologia Florestal', 'Manejo Florestal', 'Tecnologias de Conservação'],
+        focos: ['Gestão de Recursos Naturais', 'Sustentabilidade', 'Conservação Ambiental']
+    },
+    "Biologia": {
+        areas: ['ensino', 'pesquisa', 'meio ambiente'],
+        habilidades: ['análise crítica', 'pesquisa', 'trabalho laboratorial'],
+        interesses: ['vida', 'ecossistemas'],
+        desafios: 'manter-se atualizado com as novas descobertas científicas',
+        disciplinas: ['Biologia Celular', 'Genética', 'Ecologia'],
+        focos: ['Biologia Molecular', 'Ecologia', 'Genética']
+    },
+    
+    "Agronomia": {
+        areas: ['agricultura', 'gestão de propriedades rurais', 'consultoria agrícola'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['agricultura', 'sustentabilidade'],
+        desafios: 'lidar com condições climáticas e pragas',
+        disciplinas: ['Solo e Fertilidade', 'Fitopatologia', 'Manejo de Culturas'],
+        focos: ['Agricultura Sustentável', 'Gestão de Recursos Hídricos', 'Tecnologia Agrícola']
+    },
+    "Engenharia de Alimentos": {
+        areas: ['indústria alimentícia', 'controle de qualidade', 'pesquisa e desenvolvimento'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['alimentos', 'tecnologia'],
+        desafios: 'manter-se atualizado com as novas tecnologias e regulamentações',
+        disciplinas: ['Microbiologia de Alimentos', 'Tecnologia de Alimentos', 'Controle de Qualidade'],
+        focos: ['Segurança Alimentar', 'Inovação em Alimentos', 'Sustentabilidade']
+    },
+    "Nutrição": {
+        areas: ['clínicas de nutrição', 'saúde pública', 'indústria alimentícia'],
+        habilidades: ['empatia', 'comunicação eficaz', 'resolução de problemas'],
+        interesses: ['alimentação saudável', 'biomedicina'],
+        desafios: 'lidar com diferentes necessidades nutricionais dos pacientes',
+        disciplinas: ['Bioquímica Nutricional', 'Avaliação Nutricional', 'Nutrição Clínica'],
+        focos: ['Nutrição Clínica', 'Saúde Pública', 'Indústria Alimentícia']
+    },
+    "Aquitetura": {
+        areas: ['projetos arquitetônicos', 'urbanismo', 'restauração'],
+        habilidades: ['desenho técnico', 'criatividade', 'trabalho em equipe'],
+        interesses: ['design', 'inovação'],
+        desafios: 'gerenciar projetos complexos e prazos rigorosos',
+        disciplinas: ['Desenho Arquitetônico', 'Urbanismo', 'História da Arquitetura'],
+        focos: ['Arquitetura Sustentável', 'Design Urbano', 'Restauração de Edifícios']
+    },
+    "Design de Interiores": {
+        areas: ['projetos de interiores', 'decoração', 'consultoria'],
+        habilidades: ['criatividade', 'desenho técnico', 'comunicação eficaz'],
+        interesses: ['design', 'arte'],
+        desafios: 'atender às expectativas dos clientes',
+        disciplinas: ['Desenho de Interiores', 'Materiais e Acabamentos', 'Iluminação'],
+        focos: ['Design Residencial', 'Design Comercial', 'Sustentabilidade em Interiores']
+    },
+    "Design Gráfico": {
+        areas: ['publicidade', 'mídia digital', 'branding'],
+        habilidades: ['criatividade', 'domínio de software de design', 'comunicação visual'],
+        interesses: ['arte', 'tecnologia'],
+        desafios: 'manter-se atualizado com as novas tendências de design',
+        disciplinas: ['Tipografia', 'Design Digital', 'Branding'],
+        focos: ['Design Digital', 'Branding', 'Ilustração']
+    },
+    "Design de Moda": {
+        areas: ['moda', 'produção de roupas', 'consultoria de estilo'],
+        habilidades: ['criatividade', 'desenho técnico', 'comunicação eficaz'],
+        interesses: ['moda', 'arte'],
+        desafios: 'manter-se atualizado com as tendências da moda',
+        disciplinas: ['Desenho de Moda', 'História da Moda', 'Técnicas de Costura'],
+        focos: ['Design de Moda Sustentável', 'Produção de Roupas', 'Consultoria de Estilo']
+    },
+    "Publicidade e Propaganda": {
+        areas: ['agências de publicidade', 'mídia digital', 'marketing'],
+        habilidades: ['criatividade', 'comunicação eficaz', 'trabalho em equipe'],
+        interesses: ['publicidade', 'tendências de mercado'],
+        desafios: 'manter-se atualizado com as rápidas mudanças no mercado',
+        disciplinas: ['Redação Publicitária', 'Mídia Digital', 'Planejamento de Campanhas'],
+        focos: ['Publicidade Digital', 'Marketing de Conteúdo', 'Gestão de Marcas']
+    },
+    "Relações Públicas": {
+        areas: ['comunicação corporativa', 'assessoria de imprensa', 'eventos'],
+        habilidades: ['comunicação eficaz', 'planejamento', 'atendimento ao cliente'],
+        interesses: ['comunicação', 'sociedade'],
+        desafios: 'lidar com imprevistos e diferentes necessidades dos clientes',
+        disciplinas: ['Teorias da Comunicação', 'Assessoria de Imprensa', 'Eventos'],
+        focos: ['Comunicação Corporativa', 'Assessoria de Imprensa', 'Gestão de Crises']
+    },
+    "Rádio, TV e Internet": {
+        areas: ['mídia digital', 'produção audiovisual', 'jornalismo'],
+        habilidades: ['comunicação eficaz', 'edição de vídeo', 'trabalho em equipe'],
+        interesses: ['mídia', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças no cenário de mídia',
+        disciplinas: ['Produção Audiovisual', 'Edição de Vídeo', 'Jornalismo Digital'],
+        focos: ['Produção de Vídeo', 'Jornalismo Digital', 'Mídia Social']
+    },
+    "Sociologia": {
+        areas: ['pesquisa social', 'ensino', 'consultoria'],
+        habilidades: ['análise crítica', 'pesquisa', 'comunicação eficaz'],
+        interesses: ['sociedade', 'cultura'],
+        desafios: 'interpretar fenômenos sociais complexos',
+        disciplinas: ['Teoria Sociológica', 'Métodos de Pesquisa', 'Sociologia Urbana'],
+        focos: ['Pesquisa Social', 'Educação', 'Consultoria']
+    },
+    "Serviço Social": {
+        areas: ['assistência social', 'políticas públicas', 'consultoria'],
+        habilidades: ['empatia', 'comunicação eficaz', 'resolução de problemas'],
+        interesses: ['justiça social', 'direitos humanos'],
+        desafios: 'lidar com diferentes necessidades dos assistidos',
+        disciplinas: ['Políticas Públicas', 'Direitos Humanos', 'Prática Profissional'],
+        focos: ['Assistência Social', 'Políticas Públicas', 'Direitos Humanos']
+    },
+    "Zootecnia": {
+        areas: ['produção animal', 'gestão de propriedades rurais', 'consultoria zootécnica'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['animais', 'sustentabilidade'],
+        desafios: 'lidar com saúde e bem-estar animal',
+        disciplinas: ['Nutrição Animal', 'Genética e Melhoramento', 'Manejo de Animais'],
+        focos: ['Produção Animal Sustentável', 'Bem-Estar Animal', 'Saúde Pública Veterinária']
+    },
+    "Farmacologia": {
+        áreas: ['indústria farmacêutica', 'pesquisa clínica', 'consultoria em saúde'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['medicamentos', 'biomedicina'],
+        desafios: 'manter-se atualizado com as novas descobertas científicas',
+        disciplinas: ['Farmacologia Geral', 'Toxicologia', 'Farmacocinética'],
+        focos: ['Pesquisa Clínica', 'Desenvolvimento de Medicamentos', 'Regulamentação Farmacêutica']
+    },
+    "Farmácia": {
+        areas: ['farmácias', 'indústria farmacêutica', 'pesquisa clínica'],
+        habilidades: ['atenção aos detalhes', 'resolução de problemas', 'comunicação eficaz'],
+        interesses: ['medicamentos', 'biomedicina'],
+        desafios: 'manter-se atualizado com as novas descobertas científicas',
+        disciplinas: ['Farmacologia', 'Tecnologia Farmacêutica', 'Química Farmacêutica'],
+        focos: ['Farmácia Clínica', 'Indústria Farmacêutica', 'Pesquisa em Farmácia']
+    },
+    "Bancos de Dados": {
+        areas: ['administração de bancos de dados', 'data science', 'consultoria em TI'],
+        habilidades: ['programação', 'resolução de problemas', 'atenção aos detalhes'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Modelagem de Dados', 'SQL', 'Data Warehousing'],
+        focos: ['Administração de Bancos de Dados', 'Data Science', 'Big Data']
+    },
+    "Engenharia de Computação": {
+        areas: ['desenvolvimento de hardware', 'sistemas embarcados', 'robótica'],
+        habilidades: ['programação', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Arquitetura de Computadores', 'Sistemas Embarcados', 'Robótica'],
+        focos: ['Desenvolvimento de Hardware', 'Sistemas Embarcados', 'Robótica']
+    },
+    "Jogos Digitais": {
+        areas: ['desenvolvimento de jogos', 'design de jogos', 'animação'],
+        habilidades: ['programação', 'criatividade', 'trabalho em equipe'],
+        interesses: ['games', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Design de Jogos', 'Programação de Jogos', 'Animação'],
+        focos: ['Desenvolvimento de Jogos', 'Design de Jogos', 'Animação']
+    },
+    "Estética e Cosmética": {
+        areas: ['salões de beleza', 'spas', 'consultoria de imagem'],
+        habilidades: ['atenção aos detalhes', 'comunicação eficaz', 'habilidade manual'],
+        interesses: ['beleza', 'bem-estar'],
+        desafios: 'manter-se atualizado com as novas tendências de beleza',
+        disciplinas: ['Cosmetologia', 'Estética Facial', 'Estética Corporal'],
+        focos: ['Estética Facial', 'Estética Corporal', 'Cosmetologia']
+    },
+    "Teologia": {
+        areas: ['ministério religioso', 'educação religiosa', 'pesquisa teológica'],
+        habilidades: ['empatia', 'comunicação eficaz', 'análise crítica'],
+        interesses: ['religião', 'espiritualidade'],
+        desafios: 'lidar com diferentes crenças e perspectivas',
+        disciplinas: ['História das Religiões', 'Teologia Sistemática', 'Ética Cristã'],
+        focos: ['Ministério Religioso', 'Educação Religiosa', 'Pesquisa Teológica']
+    },
+    "Ciências Contábeis": {
+        areas: ['contabilidade', 'auditoria', 'consultoria financeira'],
+        habilidades: ['análise crítica', 'atenção aos detalhes', 'resolução de problemas'],
+        interesses: ['números', 'finanças'],
+        desafios: 'manter-se atualizado com as mudanças nas regulamentações contábeis',
+        disciplinas: ['Contabilidade Geral', 'Auditoria', 'Gestão Financeira'],
+        focos: ['Contabilidade Financeira', 'Auditoria', 'Gestão Financeira']
+    },
+    "Economia": {
+        areas: ['análise econômica', 'consultoria financeira', 'setor público'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'comunicação eficaz'],
+        interesses: ['mercados financeiros', 'políticas públicas'],
+        desafios: 'interpretar dados econômicos complexos',
+        disciplinas: ['Microeconomia', 'Macroeconomia', 'Econometria'],
+        focos: ['Economia Aplicada', 'Finanças', 'Políticas Públicas']
+    },
+    "Ciência": {
+        areas: ['pesquisa científica', 'ensino', 'consultoria'],
+        habilidades: ['análise crítica', 'pesquisa', 'comunicação eficaz'],
+        interesses: ['ciência', 'inovação'],
+        desafios: 'manter-se atualizado com as novas descobertas científicas',
+        disciplinas: ['Métodos Científicos', 'Estatística', 'Ética na Pesquisa'],
+        focos: ['Pesquisa Científica', 'Inovação', 'Educação']
+    },
+    "Engenharia Automática": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Automação Industrial', 'Robótica', 'Controle de Processos']
+    },
+    "Cinema": {
+        areas: ['produção cinematográfica', 'edição de vídeo', 'direção'],
+        habilidades: ['criatividade', 'atenção aos detalhes', 'trabalho em equipe'],
+        interesses: ['filmes', 'arte'],
+        desafios: 'gerenciar projetos complexos e prazos rigorosos',
+        disciplinas: ['Técnicas de Filmagem', 'Edição de Vídeo', 'Direção Cinematográfica'],
+        focos: ['Produção Cinematográfica', 'Edição de Vídeo', 'Direção']
+    },
+    "Engenharia Aeronáutica": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Aeronáutica', 'Espaço', 'Aviação']
+    },
+    "Engenharia Naval": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Construção Naval', 'Engenharia Marinha', 'Sistemas Navais']
+    },
+    "Engenharia de Minas": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Mineração Sustentável', 'Geologia de Minérios', 'Tecnologia de Mineração']
+    },
+    "Engenharia Metalúrgica": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Metalurgia Física', 'Processamento de Materiais', 'Corrosão e Proteção']
+    },
+    "Engenharia de Petróleo": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Exploração de Petróleo', 'Produção de Petróleo', 'Tecnologia de Reservatórios']
+    },
+    "Engenharia de Energia": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Energias Renováveis', 'Eficiência Energética', 'Sistemas de Energia']
+    },
+    "Engenharia Biomédica": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Biomateriais', 'Engenharia Clínica', 'Imagens Médicas']
+    },
+    "Engenharia Têxtil": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Tecnologia Têxtil', 'Design de Moda', 'Sustentabilidade']
+    },
+    "Engenharia de Materiais": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        focos: ['Nanomateriais', 'Biomateriais', 'Materiais Avançados']
+    },
+    "Engenharia de Software": {
+        areas: ['desenvolvimento de software', 'gestão de projetos', 'consultoria em TI'],
+        habilidades: ['programação', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Engenharia de Requisitos', 'Arquitetura de Software', 'Testes de Software'],
+        focos: ['Desenvolvimento Ágil', 'DevOps', 'Arquitetura de Software']
+    },
+    "Engenharia Elétrica": {
+        areas: ['energia', 'automação', 'telecomunicações'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Circuitos Elétricos', 'Sistemas de Controle', 'Eletrônica'],
+        focos: ['Sistemas de Energia', 'Automação Industrial', 'Telecomunicações']
+    },
+    "Estatística": {
+        areas: ['análise de dados', 'pesquisa', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'atenção aos detalhes'],
+        interesses: ['números', 'dados'],
+        desafios: 'interpretar dados complexos',
+        disciplinas: ['Probabilidade', 'Inferência Estatística', 'Análise de Dados'],
+        focos: ['Data Science', 'Estatística Aplicada', 'Big Data']
+    },
+    "Oceanografia": {
+        areas: ['pesquisa marinha', 'gestão costeira', 'consultoria ambiental'],
+        habilidades: ['análise crítica', 'pesquisa', 'trabalho em equipe'],
+        interesses: ['oceanos', 'meio ambiente'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Biologia Marinha', 'Química do Mar', 'Geologia Marinha'],
+        focos: ['Pesquisa Marinha', 'Gestão Costeira', 'Conservação Marinha']
+    },
+    "Segurança da Informação": {
+        areas: ['segurança da informação', 'consultoria em TI', 'administração de redes'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'atenção aos detalhes'],
+        interesses: ['tecnologia', 'segurança cibernética'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Segurança de Redes', 'Criptografia', 'Gestão de Incidentes'],
+        focos: ['Segurança de Redes', 'Criptografia', 'Governança de TI']
+    },
+    "Gestão Hoteleira": {
+        areas: ['hotelaria', 'turismo', 'eventos'],
+        habilidades: ['comunicação eficaz', 'planejamento', 'atendimento ao cliente'],
+        interesses: ['viagens', 'culturas diferentes'],
+        desafios: 'lidar com imprevistos e diferentes necessidades dos clientes',
+        disciplinas: ['Gestão Hoteleira', 'Marketing Turístico', 'Planejamento de Eventos'],
+        focos: ['Gestão de Hotéis', 'Turismo Sustentável', 'Eventos']
+    },
+    "Educação Física": {
+        areas: ['academias', 'escolas', 'saúde pública'],
+        habilidades: ['empatia', 'comunicação eficaz', 'resolução de problemas'],
+        interesses: ['atividade física', 'saúde'],
+        desafios: 'motivar diferentes tipos de alunos',
+        disciplinas: ['Fisiologia do Exercício', 'Treinamento Esportivo', 'Nutrição'],
+        focos: ['Atividade Física', 'Saúde', 'Educação']
+    },
+    "Engenharia Física": {
+        areas: ['pesquisa', 'desenvolvimento tecnológico', 'consultoria'],
+        habilidades: ['análise crítica', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['ciência', 'tecnologia'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Física Nuclear', 'Tecnologia de Materiais', 'Instrumentação Científica'],
+        foco: ['Pesquisa Científica', 'Desenvolvimento Tecnológico', 'Inovação']
+    },
+    "Engenharia da Computação": {
+        areas: ['desenvolvimento de software', 'inteligência artificial', 'consultoria em TI'],
+        habilidades: ['programação', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Algoritmos e Estruturas de Dados', 'Inteligência Artificial', 'Sistemas Distribuídos'],
+        foco: ['Desenvolvimento de Software', 'Inteligência Artificial', 'Sistemas Distribuídos']
+    },
+    "Engenharia de Controle e Automação": {
+        areas: ['automação industrial', 'robótica', 'consultoria em TI'],
+        habilidades: ['programação', 'resolução de problemas', 'trabalho em equipe'],
+        interesses: ['tecnologia', 'inovação'],
+        desafios: 'manter-se atualizado com as rápidas mudanças tecnológicas',
+        disciplinas: ['Sistemas de Controle', 'Robótica', 'Automação Industrial'],
+        foco: ['Automação Industrial', 'Robótica', 'Sistemas de Controle']
+    }
+    // Adicione outros cursos aqui seguindo o mesmo padrão!
+};
+           // ...substitua a função generateAIOutput por esta versão...
+function generateAIOutput() {
+    if (!selectedCourse) {
+        alert("Por favor, selecione um curso primeiro.");
+        return;
+    }
+
+    const nome = $('#name').value || "Interessado(a)";
+    const idade = $('#age').value || "não informada";
+    const cidade = $('#cidade').value || "não informada";
+    const resumo = $('#summary').value || "sem resumo adicional";
+    const areaInteresse = $('#area').value || "não informada";
+
+    const extras = detalhesCursos[selectedCourse.nome] || {};
+
+    // Trilha personalizada
+    let trilha = "";
+    if (areaInteresse && areaInteresse !== "não informada") {
+        trilha = `<p><strong>Dica:</strong> Como você tem interesse em <strong>${areaInteresse}</strong>, busque disciplinas optativas, eventos e grupos de estudo relacionados a essa área durante o curso.</p>`;
+    }
+
+    // Recomendações de carreira
+    let recomendacoes = "";
+    if (extras.areas && extras.areas.length) {
+        recomendacoes = `<p><strong>Recomendações:</strong> Participe de estágios, projetos de extensão e eventos em <strong>${extras.areas.join(', ')}</strong> para ampliar sua experiência prática e networking.</p>`;
+    }
+
+    // Sugestão de leitura
+    let leitura = "";
+    if (extras.disciplinas && extras.disciplinas.length) {
+        leitura = `<p><strong>Leitura recomendada:</strong> Procure livros introdutórios sobre <strong>${extras.disciplinas[0]}</strong> e acompanhe canais no YouTube ou podcasts sobre o tema.</p>`;
+    }
+
+    // Foco das disciplinas
+    let disciplinas = "";
+    if (extras.disciplinas && extras.focos) {
+        disciplinas = `
+<ul>
+<li><strong>${extras.disciplinas[0]}</strong> — ${extras.focos[0]}</li>
+<li><strong>${extras.disciplinas[1]}</strong> — ${extras.focos[1]}</li>
+<li><strong>${extras.disciplinas[2]}</strong> — ${extras.focos[2]}</li>
+</ul>`;
+    } else {
+        disciplinas = `
+<ul>
+<li><strong>[Disciplina 1]</strong> — Fundamental para a base do curso.</li>
+<li><strong>[Disciplina 2]</strong> — Foco em [descreva o foco].</li>
+<li><strong>[Disciplina 3]</strong> — Essencial para a prática profissional.</li>
+</ul>`;
+    }
+
+    // Áreas de atuação
+    let areasAtuacao = "";
+    if (extras.areas && extras.areas.length) {
+        areasAtuacao = `
+<ul>
+<li>${extras.areas[0]}</li>
+<li>${extras.areas[1]}</li>
+<li>${extras.areas[2]}</li>
+</ul>`;
+    } else {
+        areasAtuacao = `
+<ul>
+<li>[Área de Atuação 1]</li>
+<li>[Área de Atuação 2]</li>
+<li>[Área de Atuação 3]</li>
+</ul>`;
+    }
+
+    // Habilidades e interesses
+    let habilidades = extras.habilidades ? extras.habilidades.join(', ') : '[Cite 3 habilidades importantes para o curso]';
+    let interesses = extras.interesses ? extras.interesses.join(', ') : '[Cite 2 interesses comuns]';
+    let desafios = extras.desafios || '[Descreva um desafio típico]';
+
+    const output = `
+<p>Olá, <strong>${nome}</strong>! Aqui está uma orientação detalhada para o curso de <strong>${selectedCourse.nome}</strong> (${selectedCourse.tipo}) com base no seu perfil (${idade} anos, de ${cidade}, resumo: "${resumo}").</p>
+
+<h3>🎯 Visão Geral do Curso</h3>
+<p>O curso de <strong>${selectedCourse.nome}</strong> é ideal para quem tem afinidade com <strong>${selectedCourse.area}</strong>. Ele oferece uma formação sólida, combinando teoria e prática, e prepara o estudante para atuar em áreas como <em>${extras.areas ? extras.areas.join(', ') : '[Mencione 3 áreas de atuação do curso]'}</em>.</p>
+
+<h3>🧠 Perfil do Estudante</h3>
+<ul>
+<li><strong>Habilidades-chave:</strong> ${habilidades}</li>
+<li><strong>Interesses:</strong> ${interesses}</li>
+<li><strong>Desafios:</strong> ${desafios}</li>
+</ul>
+
+<h3>📚 Disciplinas-Chave e Focos</h3>
+${disciplinas}
+
+<h3>💼 Áreas de Atuação</h3>
+${areasAtuacao}
+
+<h3>🗓️ Plano de Estudo Sugerido</h3>
+<ul>
+<li><strong>30 dias:</strong> Pesquise sobre a grade curricular, conheça professores e converse com alunos veteranos.</li>
+<li><strong>60 dias:</strong> Foque em disciplinas básicas, participe de grupos de estudo e eventos acadêmicos.</li>
+<li><strong>90 dias:</strong> Busque estágios, projetos de extensão ou iniciação científica na área.</li>
+</ul>
+
+${trilha}
+${recomendacoes}
+${leitura}
+
+<hr>
+<p><em>Análise gerada por IA local para orientação. Para um plano personalizado, procure um profissional de carreira ou mentor acadêmico.</em></p>
+`;
+
+    $('#results').innerHTML = output;
+}
+// ...restante do código...
+              
+            function savePlan() {
+                if (!selectedCourse || !$('#results').innerHTML) {
+                    alert("Gere um plano de orientação com IA antes de salvar!");
+                    return;
+                }
+                const savedPlan = {
+                    date: new Date().toLocaleDateString('pt-BR'),
+                    name: $('#name').value || "Anônimo",
+                    course: selectedCourse.nome,
+                    plan: $('#results').innerHTML
+                };
+                savedPlans.unshift(savedPlan);
+                localStorage.setItem('orientai_saved_plans', JSON.stringify(savedPlans));
+                renderSavedPlans();
+                alert("Plano salvo com sucesso!");
+            }
+
+            function renderSavedPlans() {
+                const list = $('#saved-list');
+                list.innerHTML = '';
+                if (savedPlans.length === 0) {
+                    list.textContent = 'Nenhum plano salvo.';
+                    return;
+                }
+                savedPlans.forEach((plan, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'list-item';
+                    div.innerHTML = `
+                        <strong>${plan.course}</strong>
+                        <div class="small muted">Salvo em ${plan.date} por ${plan.name}</div>
+                    `;
+                    div.addEventListener('click', () => {
+                        $('#results').innerHTML = plan.plan;
+                    });
+                    list.appendChild(div);
+                });
+            }
+
+            // Event Listeners
+            $('#btn-listar').addEventListener('click', () => renderCourses(catalogo));
+            $('#btn-limpar').addEventListener('click', () => {
+                $$('.list-item').forEach(el => el.classList.remove('active'));
+                selectedCourse = null;
+                updateSummary();
+                $('#results').innerHTML = 'Selecione um curso na lista acima e clique em "Gerar orientação com IA".';
+                $('#faculdades-list').innerHTML = ''; // Limpa a lista de faculdades
+            });
+            $('#search').addEventListener('input', filtrarCursos);
+            $('#filter-area').addEventListener('change', filtrarCursos);
+            $('#filter-tipo').addEventListener('change', filtrarCursos);
+            $('#name').addEventListener('input', updateSummary);
+            $('#cidade').addEventListener('input', updateSummary);
+            $('#area').addEventListener('change', updateSummary);
+            $('#btn-generate').addEventListener('click', generateAIOutput);
+            $('#btn-copy').addEventListener('click', () => {
+                const text = $('#results').innerHTML;
+                if (!text || text.includes('Selecione um curso')) {
+                    alert("Não há texto para copiar. Gere uma orientação primeiro.");
+                    return;
+                }
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Texto copiado para a área de transferência!');
+                }).catch(err => {
+                    console.error('Erro ao copiar o texto: ', err);
+                });
+            });
+            $('#btn-save').addEventListener('click', savePlan);
+
+            // Inicialização
+            renderCourses(catalogo);
+            renderSavedPlans();
+        });
+    </script>
+</body>
+</html>
